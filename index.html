@@ -451,11 +451,9 @@
   </footer>
 
   <script>
-    // 你的 Google Apps Script 網址
     const API_URL = "https://script.google.com/macros/s/AKfycbw_LobAvzrhEYeP7fcSqmJiP7fT5Inwl46cH7AxolOn7WTcTAyXpbbq-fBTKGQeV6wG/exec";
     const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v1";
 
-    // 備援範例題（當雲端尚未有資料或網路異常時顯示）
     const FALLBACK_QUESTIONS = [
       {
         id: "chi-001",
@@ -521,6 +519,15 @@
     const scorePill = document.getElementById("scorePill");
     const accuracyPill = document.getElementById("accuracyPill");
 
+    function normalizeSubject(val) {
+      const s = String(val || "").replace(/\s+/g, "").trim();
+      if (!s) return "未分類";
+      if (s.includes("國文")) return "國文";
+      if (s.includes("自然") || s.includes("理化") || s.includes("生物") || s.includes("地科")) return "自然";
+      if (s.includes("社會") || s.includes("歷史") || s.includes("地理") || s.includes("公民")) return "社會";
+      return s;
+    }
+
     function normalizeQuestion(raw, idx) {
       const optA = String(raw.optA ?? "").trim();
       const optB = String(raw.optB ?? "").trim();
@@ -533,20 +540,26 @@
         { key: "D", text: optD }
       ].filter(o => o.text !== "");
 
-      const fillAns = String(raw["填充題"] ?? "").trim();
-      const rawAns = String(raw.answer ?? "").trim();
+      const fillAns = String(raw["填充題"] ?? raw["填充題答案"] ?? "").trim();
+      const rawAns = String(raw.answer ?? raw["正確答案"] ?? "").trim();
       const type = (fillAns !== "" && options.length === 0) ? "填充題" : "選擇題";
+
+      const rawSubject = raw.subject ?? raw["科目"] ?? "";
+      const rawGrade = raw.grade ?? raw["年級"] ?? "";
+      const rawUnit = raw.unit ?? raw["單元"] ?? "";
+      const rawQuestion = raw.question ?? raw["題目"] ?? "";
+      const rawExplanation = raw.explanation ?? raw["解析"] ?? "";
 
       return {
         id: String(raw.id || `q-${idx + 1}`).trim(),
-        subject: String(raw.subject || "未分類").trim(),
-        grade: String(raw.grade || "未分年級").trim(),
-        unit: String(raw.unit || "未分單元").trim(),
-        question: String(raw.question || "").trim(),
+        subject: normalizeSubject(rawSubject),
+        grade: String(rawGrade || "未分年級").trim(),
+        unit: String(rawUnit || "未分單元").trim(),
+        question: String(rawQuestion || "").trim(),
         options,
         fillAnswer: fillAns || rawAns,
         answer: rawAns,
-        explanation: String(raw.explanation || "").trim(),
+        explanation: String(rawExplanation || "").trim(),
         type
       };
     }
@@ -572,7 +585,7 @@
 
       totalBadge.textContent = `共 ${allQuestions.length} 題`;
       updateWrongBadge();
-      populateGradeOptions();
+      populateGradeOptions(true);
       applyFilters(false);
     }
 
@@ -591,26 +604,26 @@
       return allQuestions.filter(q => q.subject === currentSubject);
     }
 
-    function populateGradeOptions() {
+    function populateGradeOptions(reset = false) {
       const pool = getBasePoolBySubject();
       const grades = [...new Set(pool.map(q => q.grade))];
-      const prev = gradeSelect.value;
+      const prev = reset ? "全部" : gradeSelect.value;
       gradeSelect.innerHTML = `<option value="全部">全部年級</option>` +
         grades.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
-      if (grades.includes(prev)) gradeSelect.value = prev;
-      populateUnitOptions();
+      gradeSelect.value = grades.includes(prev) ? prev : "全部";
+      populateUnitOptions(reset);
     }
 
-    function populateUnitOptions() {
+    function populateUnitOptions(reset = false) {
       let pool = getBasePoolBySubject();
       if (gradeSelect.value !== "全部") {
         pool = pool.filter(q => q.grade === gradeSelect.value);
       }
       const units = [...new Set(pool.map(q => q.unit))];
-      const prev = unitSelect.value;
+      const prev = reset ? "全部" : unitSelect.value;
       unitSelect.innerHTML = `<option value="全部">全部單元</option>` +
         units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
-      if (units.includes(prev)) unitSelect.value = prev;
+      unitSelect.value = units.includes(prev) ? prev : "全部";
     }
 
     function shuffleArray(arr) {
@@ -662,10 +675,16 @@
 
     function renderQuestion() {
       if (filteredQuestions.length === 0) {
+        const rawSubCount = currentSubject === "全部" || currentSubject === "錯題本"
+          ? 0
+          : allQuestions.filter(q => q.subject === currentSubject).length;
+
         quizArea.innerHTML = `
           <div class="empty-state">
             <p style="font-size:1.1rem; font-weight:700; color:var(--primary-dark);">目前這個條件下沒有題目</p>
-            <p>請切換其他科目、年級或單元再試試看。</p>
+            <p>${currentSubject !== "全部" && currentSubject !== "錯題本" && rawSubCount === 0
+              ? `目前題庫中「${escapeHtml(currentSubject)}」科目尚未有題目，請確認 Google 試算表該科目欄位是否已填寫。`
+              : "請切換其他年級、單元或題型再試試看。"}</p>
           </div>`;
         return;
       }
@@ -814,19 +833,18 @@
       renderQuestion();
     }
 
-    // 科目切換
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentSubject = btn.dataset.subject;
-        populateGradeOptions();
+        populateGradeOptions(true);
         applyFilters(false);
       });
     });
 
     gradeSelect.addEventListener("change", () => {
-      populateUnitOptions();
+      populateUnitOptions(true);
       applyFilters(false);
     });
 
@@ -843,7 +861,6 @@
       }
     });
 
-    // 鍵盤 Enter 進下一題（選擇題適用）
     document.addEventListener("keydown", e => {
       if (e.key === "Enter" && answeredCurrent) {
         const nextBtn = document.getElementById("nextBtn");

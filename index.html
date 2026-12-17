@@ -383,7 +383,7 @@
     <div class="header-inner">
       <div class="brand">
         <h1>優華國中小刷題網</h1>
-        <p>國文・自然・社會｜年級與單元分層練習・即時解析・錯題本</p>
+        <p>自動依試算表科目分類｜年級與單元分層練習・即時解析・錯題本</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-white" id="syncBtn">🔄 同步雲端題庫</button>
@@ -398,13 +398,8 @@
       <span class="badge" id="totalBadge">共 0 題</span>
     </div>
 
-    <div class="tabs" id="subjectTabs">
-      <button class="tab-btn active" data-subject="全部">全部科目</button>
-      <button class="tab-btn" data-subject="國文">國文</button>
-      <button class="tab-btn" data-subject="自然">自然</button>
-      <button class="tab-btn" data-subject="社會">社會</button>
-      <button class="tab-btn" data-subject="錯題本">錯題本 (<span id="wrongCount">0</span>)</button>
-    </div>
+    <!-- 科目分頁改由 JS 依照試算表的 subject 動態產生 -->
+    <div class="tabs" id="subjectTabs"></div>
 
     <section class="panel">
       <div class="filters">
@@ -510,7 +505,7 @@
 
     const statusText = document.getElementById("statusText");
     const totalBadge = document.getElementById("totalBadge");
-    const wrongCountEl = document.getElementById("wrongCount");
+    const subjectTabsEl = document.getElementById("subjectTabs");
     const gradeSelect = document.getElementById("gradeSelect");
     const unitSelect = document.getElementById("unitSelect");
     const typeSelect = document.getElementById("typeSelect");
@@ -518,15 +513,6 @@
     const progressPill = document.getElementById("progressPill");
     const scorePill = document.getElementById("scorePill");
     const accuracyPill = document.getElementById("accuracyPill");
-
-    function normalizeSubject(val) {
-      const s = String(val || "").replace(/\s+/g, "").trim();
-      if (!s) return "未分類";
-      if (s.includes("國文")) return "國文";
-      if (s.includes("自然") || s.includes("理化") || s.includes("生物") || s.includes("地科")) return "自然";
-      if (s.includes("社會") || s.includes("歷史") || s.includes("地理") || s.includes("公民")) return "社會";
-      return s;
-    }
 
     function normalizeQuestion(raw, idx) {
       const optA = String(raw.optA ?? "").trim();
@@ -544,7 +530,8 @@
       const rawAns = String(raw.answer ?? raw["正確答案"] ?? "").trim();
       const type = (fillAns !== "" && options.length === 0) ? "填充題" : "選擇題";
 
-      const rawSubject = raw.subject ?? raw["科目"] ?? "";
+      // 直接對照試算表 subject 或 科目 欄位，僅去除前後空白
+      const rawSubject = String(raw.subject ?? raw["科目"] ?? "").trim();
       const rawGrade = raw.grade ?? raw["年級"] ?? "";
       const rawUnit = raw.unit ?? raw["單元"] ?? "";
       const rawQuestion = raw.question ?? raw["題目"] ?? "";
@@ -552,7 +539,7 @@
 
       return {
         id: String(raw.id || `q-${idx + 1}`).trim(),
-        subject: normalizeSubject(rawSubject),
+        subject: rawSubject || "未分類",
         grade: String(rawGrade || "未分年級").trim(),
         unit: String(rawUnit || "未分單元").trim(),
         question: String(rawQuestion || "").trim(),
@@ -562,6 +549,48 @@
         explanation: String(rawExplanation || "").trim(),
         type
       };
+    }
+
+    // 依照題庫實際存在的 subject 動態產生按鈕，沒有題目的科目不顯示
+    function renderSubjectTabs() {
+      const subjectCounts = new Map();
+      allQuestions.forEach(q => {
+        const sub = q.subject.trim();
+        if (!sub) return;
+        subjectCounts.set(sub, (subjectCounts.get(sub) || 0) + 1);
+      });
+
+      const availableSubjects = Array.from(subjectCounts.keys());
+
+      // 如果原本選中的科目已經沒有題目，自動切回「全部」
+      if (
+        currentSubject !== "全部" &&
+        currentSubject !== "錯題本" &&
+        !availableSubjects.includes(currentSubject)
+      ) {
+        currentSubject = "全部";
+      }
+
+      const tabsHtml = [
+        `<button class="tab-btn ${currentSubject === "全部" ? "active" : ""}" data-subject="全部">全部科目</button>`,
+        ...availableSubjects.map(sub => {
+          const count = subjectCounts.get(sub);
+          return `<button class="tab-btn ${currentSubject === sub ? "active" : ""}" data-subject="${escapeHtml(sub)}">${escapeHtml(sub)} (${count})</button>`;
+        }),
+        `<button class="tab-btn ${currentSubject === "錯題本" ? "active" : ""}" data-subject="錯題本">錯題本 (<span id="wrongCount">${wrongIds.size}</span>)</button>`
+      ];
+
+      subjectTabsEl.innerHTML = tabsHtml.join("");
+
+      subjectTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          subjectTabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentSubject = btn.dataset.subject;
+          populateGradeOptions(true);
+          applyFilters(false);
+        });
+      });
     }
 
     async function loadQuestions() {
@@ -584,13 +613,14 @@
       }
 
       totalBadge.textContent = `共 ${allQuestions.length} 題`;
-      updateWrongBadge();
+      renderSubjectTabs();
       populateGradeOptions(true);
       applyFilters(false);
     }
 
     function updateWrongBadge() {
-      wrongCountEl.textContent = wrongIds.size;
+      const el = document.getElementById("wrongCount");
+      if (el) el.textContent = wrongIds.size;
     }
 
     function saveWrongIds() {
@@ -675,16 +705,10 @@
 
     function renderQuestion() {
       if (filteredQuestions.length === 0) {
-        const rawSubCount = currentSubject === "全部" || currentSubject === "錯題本"
-          ? 0
-          : allQuestions.filter(q => q.subject === currentSubject).length;
-
         quizArea.innerHTML = `
           <div class="empty-state">
             <p style="font-size:1.1rem; font-weight:700; color:var(--primary-dark);">目前這個條件下沒有題目</p>
-            <p>${currentSubject !== "全部" && currentSubject !== "錯題本" && rawSubCount === 0
-              ? `目前題庫中「${escapeHtml(currentSubject)}」科目尚未有題目，請確認 Google 試算表該科目欄位是否已填寫。`
-              : "請切換其他年級、單元或題型再試試看。"}</p>
+            <p>請切換其他年級、單元或題型再試試看。</p>
           </div>`;
         return;
       }
@@ -832,16 +856,6 @@
       currentIndex++;
       renderQuestion();
     }
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentSubject = btn.dataset.subject;
-        populateGradeOptions(true);
-        applyFilters(false);
-      });
-    });
 
     gradeSelect.addEventListener("change", () => {
       populateUnitOptions(true);

@@ -99,6 +99,12 @@
     }
     .btn-primary:hover { background: var(--primary-dark); }
 
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover { background: #047857; }
+
     .btn-outline {
       background: #fff;
       color: var(--primary-dark);
@@ -115,6 +121,115 @@
       margin: 24px auto;
       padding: 0 16px;
       flex: 1;
+    }
+
+    /* 激勵用：今日練習總題數大卡片 */
+    .daily-hero {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ec4899 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .daily-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .daily-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 3px solid rgba(255, 255, 255, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 16px rgba(255, 255, 255, 0.2);
+    }
+
+    .daily-number {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .daily-unit-label {
+      font-size: 0.78rem;
+      margin-top: 4px;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    .daily-info h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: 0.3px;
+    }
+
+    .daily-cheer {
+      margin: 6px 0 8px;
+      font-size: 0.95rem;
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    .daily-meta {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .daily-student-box {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-width: 260px;
+      flex: 1;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .daily-student-box label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .daily-student-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .daily-student-row input {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .export-status {
+      font-size: 0.78rem;
+      color: #fef08a;
+      min-height: 16px;
     }
 
     .status-bar {
@@ -375,6 +490,13 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+
+    @media (max-width: 640px) {
+      .daily-hero { padding: 18px 16px; }
+      .daily-circle { width: 82px; height: 82px; }
+      .daily-number { font-size: 1.9rem; }
+      .daily-student-box { max-width: 100%; width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -393,6 +515,33 @@
   </header>
 
   <main>
+    <!-- 顯眼的今日練習總題數激勵區 + 學生做題紀錄匯出 -->
+    <section class="daily-hero">
+      <div class="daily-left">
+        <div class="daily-circle">
+          <div class="daily-number" id="todayUniqueCount">0</div>
+          <div class="daily-unit-label">今日不重複題</div>
+        </div>
+        <div class="daily-info">
+          <h2>🔥 今天練習總題數</h2>
+          <p class="daily-cheer" id="dailyCheer">開始你的第一題吧！同一題重複練習不重複計算喔！</p>
+          <div class="daily-meta">
+            <span>⏱️ 今日練習時數：<strong id="todayDurationText">0 分 0 秒</strong></span>
+            <span>📚 今日單元數：<strong id="todayUnitCount">0</strong> 個</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="daily-student-box">
+        <label for="studentNameInput">👤 學生姓名（匯出做題紀錄到試算表）</label>
+        <div class="daily-student-row">
+          <input type="text" id="studentNameInput" placeholder="請輸入姓名" />
+          <button class="btn btn-success" id="exportRecordBtn" style="padding:8px 12px; font-size:0.88rem; white-space:nowrap;">📤 匯出紀錄</button>
+        </div>
+        <div class="export-status" id="exportStatus"></div>
+      </div>
+    </section>
+
     <div class="status-bar">
       <span id="statusText">正在載入雲端題庫...</span>
       <span class="badge" id="totalBadge">共 0 題</span>
@@ -431,7 +580,7 @@
     </section>
 
     <div class="stats-row">
-      <div class="stat-pill" id="progressPill">進度：0 / 0</div>
+      <div class="stat-pill" id="progressPill">本回合進度：0 / 0</div>
       <div class="stat-pill" id="scorePill">答對：0 題</div>
       <div class="stat-pill" id="accuracyPill">正確率：0%</div>
     </div>
@@ -448,6 +597,8 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbw_LobAvzrhEYeP7fcSqmJiP7fT5Inwl46cH7AxolOn7WTcTAyXpbbq-fBTKGQeV6wG/exec";
     const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v1";
+    const STUDENT_NAME_KEY = "youhua_student_name_v1";
+    const DAILY_RECORD_KEY = "youhua_daily_record_v1";
 
     const FALLBACK_QUESTIONS = [
       {
@@ -514,6 +665,142 @@
     const scorePill = document.getElementById("scorePill");
     const accuracyPill = document.getElementById("accuracyPill");
 
+    const studentNameInput = document.getElementById("studentNameInput");
+    const exportRecordBtn = document.getElementById("exportRecordBtn");
+    const exportStatus = document.getElementById("exportStatus");
+    const todayUniqueCountEl = document.getElementById("todayUniqueCount");
+    const todayDurationTextEl = document.getElementById("todayDurationText");
+    const todayUnitCountEl = document.getElementById("todayUnitCount");
+    const dailyCheerEl = document.getElementById("dailyCheer");
+
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function loadDailyRecord() {
+      const today = getTodayKey();
+      const raw = JSON.parse(localStorage.getItem(DAILY_RECORD_KEY) || "null");
+      if (raw && raw.date === today) {
+        return {
+          date: today,
+          uniqueIds: Array.isArray(raw.uniqueIds) ? raw.uniqueIds : [],
+          units: Array.isArray(raw.units) ? raw.units : [],
+          seconds: Number(raw.seconds || 0)
+        };
+      }
+      const fresh = { date: today, uniqueIds: [], units: [], seconds: 0 };
+      localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+
+    let dailyRecord = loadDailyRecord();
+
+    function saveDailyRecord() {
+      localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(dailyRecord));
+    }
+
+    function formatDuration(totalSec) {
+      const sec = Math.max(0, Math.floor(totalSec));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) return `${h} 小時 ${m} 分 ${s} 秒`;
+      return `${m} 分 ${s} 秒`;
+    }
+
+    function getCheerMessage(count) {
+      if (count === 0) return "開始你的第一題吧！同一題重複練習不重複計算喔！";
+      if (count < 10) return "很棒的開始！繼續加油，朝 10 題邁進 💪";
+      if (count < 30) return "手感來了！你已經超過 10 題囉，保持專注 🌟";
+      if (count < 50) return "太厲害了！突破 30 題，離目標越來越近 🚀";
+      if (count < 80) return "超強學霸模式啟動！今天已刷滿 50 題以上 🔥";
+      return "傳奇等級！今天已經完成 80 題以上，給自己一個大讚 🏆";
+    }
+
+    function updateDailyUI() {
+      const uniqueCount = dailyRecord.uniqueIds.length;
+      todayUniqueCountEl.textContent = uniqueCount;
+      todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
+      todayUnitCountEl.textContent = dailyRecord.units.length;
+      dailyCheerEl.textContent = getCheerMessage(uniqueCount);
+    }
+
+    function recordAnsweredQuestion(q) {
+      const today = getTodayKey();
+      if (dailyRecord.date !== today) {
+        dailyRecord = { date: today, uniqueIds: [], units: [], seconds: 0 };
+      }
+      if (!dailyRecord.uniqueIds.includes(q.id)) {
+        dailyRecord.uniqueIds.push(q.id);
+      }
+      const unitLabel = `${q.subject}-${q.unit}`;
+      if (!dailyRecord.units.includes(unitLabel)) {
+        dailyRecord.units.push(unitLabel);
+      }
+      saveDailyRecord();
+      updateDailyUI();
+    }
+
+    setInterval(() => {
+      if (!document.hidden) {
+        const today = getTodayKey();
+        if (dailyRecord.date !== today) {
+          dailyRecord = { date: today, uniqueIds: [], units: [], seconds: 0 };
+        }
+        dailyRecord.seconds += 1;
+        todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
+        if (dailyRecord.seconds % 5 === 0) {
+          saveDailyRecord();
+        }
+      }
+    }, 1000);
+
+    studentNameInput.value = localStorage.getItem(STUDENT_NAME_KEY) || "";
+    studentNameInput.addEventListener("input", () => {
+      localStorage.setItem(STUDENT_NAME_KEY, studentNameInput.value.trim());
+    });
+
+    async function exportRecordToSheet() {
+      const name = studentNameInput.value.trim();
+      if (!name) {
+        exportStatus.textContent = "⚠️ 請先輸入學生姓名再匯出！";
+        studentNameInput.focus();
+        return;
+      }
+
+      exportRecordBtn.disabled = true;
+      exportStatus.textContent = "正在匯出到 Google 試算表...";
+
+      const payload = {
+        action: "logStudentRecord",
+        student: name,
+        durationText: formatDuration(dailyRecord.seconds),
+        units: dailyRecord.units.length > 0 ? dailyRecord.units.join("、") : "尚未作答",
+        totalUniqueQuestions: dailyRecord.uniqueIds.length,
+        date: new Date().toLocaleString("zh-TW", { hour12: false })
+      };
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        exportStatus.textContent = `✅ 已送出「${name}」今日紀錄（共 ${payload.totalUniqueQuestions} 題）`;
+      } catch (err) {
+        exportStatus.textContent = "❌ 匯出失敗，請檢查網路或 Apps Script 部署設定。";
+      } finally {
+        exportRecordBtn.disabled = false;
+      }
+    }
+
+    exportRecordBtn.addEventListener("click", exportRecordToSheet);
+
     function normalizeQuestion(raw, idx) {
       const optA = String(raw.optA ?? "").trim();
       const optB = String(raw.optB ?? "").trim();
@@ -530,7 +817,6 @@
       const rawAns = String(raw.answer ?? raw["正確答案"] ?? "").trim();
       const type = (fillAns !== "" && options.length === 0) ? "填充題" : "選擇題";
 
-      // 直接對照試算表 subject 或 科目 欄位，僅去除前後空白
       const rawSubject = String(raw.subject ?? raw["科目"] ?? "").trim();
       const rawGrade = raw.grade ?? raw["年級"] ?? "";
       const rawUnit = raw.unit ?? raw["單元"] ?? "";
@@ -551,7 +837,6 @@
       };
     }
 
-    // 依照題庫實際存在的 subject 動態產生按鈕，沒有題目的科目不顯示
     function renderSubjectTabs() {
       const subjectCounts = new Map();
       allQuestions.forEach(q => {
@@ -562,7 +847,6 @@
 
       const availableSubjects = Array.from(subjectCounts.keys());
 
-      // 如果原本選中的科目已經沒有題目，自動切回「全部」
       if (
         currentSubject !== "全部" &&
         currentSubject !== "錯題本" &&
@@ -689,7 +973,7 @@
     function updateStats() {
       const total = filteredQuestions.length;
       const current = total === 0 ? 0 : Math.min(currentIndex + 1, total);
-      progressPill.textContent = `進度：${current} / ${total}`;
+      progressPill.textContent = `本回合進度：${current} / ${total}`;
       scorePill.textContent = `答對：${correctCount} 題`;
       const acc = answeredCount === 0 ? 0 : Math.round((correctCount / answeredCount) * 100);
       accuracyPill.textContent = `正確率：${acc}%`;
@@ -795,6 +1079,7 @@
       if (answeredCurrent) return;
       answeredCurrent = true;
       answeredCount++;
+      recordAnsweredQuestion(q);
 
       const correctKey = q.answer.toUpperCase();
       const isCorrect = selectedKey.toUpperCase() === correctKey;
@@ -817,6 +1102,7 @@
       if (!cleaned) return;
       answeredCurrent = true;
       answeredCount++;
+      recordAnsweredQuestion(q);
 
       const target = q.fillAnswer.trim();
       const isCorrect = cleaned.toLowerCase() === target.toLowerCase();
@@ -884,6 +1170,7 @@
       }
     });
 
+    updateDailyUI();
     loadQuestions();
   </script>
 </body>

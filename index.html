@@ -36,6 +36,82 @@
       flex-direction: column;
     }
 
+    /* 登入遮罩層 */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 50%, #7c3aed 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+
+    .login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .login-card h2 {
+      margin: 0 0 6px;
+      color: var(--primary-dark);
+      font-size: 1.6rem;
+    }
+
+    .login-card .login-sub {
+      margin: 0 0 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .login-field {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .login-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .login-field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .login-field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+    }
+
+    .login-error {
+      color: var(--danger);
+      font-size: 0.86rem;
+      min-height: 20px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .login-hint {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     header {
       background: linear-gradient(135deg, #6d28d9, #8b5cf6);
       color: #fff;
@@ -298,7 +374,7 @@
 
     .filters {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
       align-items: end;
     }
@@ -311,7 +387,7 @@
       margin-bottom: 6px;
     }
 
-    select, input[type="text"] {
+    select, input[type="text"], input[type="email"], input[type="password"] {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid var(--border);
@@ -323,7 +399,7 @@
       transition: border-color 0.2s;
     }
 
-    select:focus, input[type="text"]:focus {
+    select:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
     }
@@ -500,15 +576,41 @@
 </head>
 <body>
 
+  <!-- 登入畫面（預設顯示） -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <h2>優華國中小刷題網</h2>
+      <p class="login-sub">請登入後開始練習（成績將自動紀錄）</p>
+      <form id="loginForm">
+        <div class="login-field">
+          <label for="loginName">學生姓名</label>
+          <input type="text" id="loginName" placeholder="請輸入姓名" required />
+        </div>
+        <div class="login-field">
+          <label for="loginEmail">帳號（Email）</label>
+          <input type="email" id="loginEmail" placeholder="example@gmail.com" required />
+        </div>
+        <div class="login-field">
+          <label for="loginPassword">密碼</label>
+          <input type="password" id="loginPassword" placeholder="請輸入登入密碼" required />
+        </div>
+        <div class="login-error" id="loginError"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">登入開始刷題</button>
+      </form>
+      <div class="login-hint">忘記密碼請洽老師 @hni0422f</div>
+    </div>
+  </div>
+
   <header>
     <div class="header-inner">
       <div class="brand">
         <h1>優華國中小刷題網</h1>
-        <p>自動依試算表科目分類｜年級與單元分層練習・即時解析・錯題本</p>
+        <p>自動依試算表科目分類｜國小國中・年級與單元分層練習・自動匯出成績</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-white" id="syncBtn">🔄 同步雲端題庫</button>
         <button class="btn btn-white" id="clearWrongBtn">🧹 清空錯題本</button>
+        <button class="btn btn-white" id="logoutBtn">🚪 登出</button>
       </div>
     </div>
   </header>
@@ -531,12 +633,12 @@
       </div>
 
       <div class="daily-student-box">
-        <label for="studentNameInput">👤 學生姓名（匯出做題紀錄到試算表）</label>
+        <label for="studentNameInput">👤 目前登入學生（自動匯出至試算表）</label>
         <div class="daily-student-row">
-          <input type="text" id="studentNameInput" placeholder="請輸入姓名" />
-          <button class="btn btn-success" id="exportRecordBtn" style="padding:8px 12px; font-size:0.88rem; white-space:nowrap;">📤 匯出紀錄</button>
+          <input type="text" id="studentNameInput" placeholder="請輸入姓名" readonly />
+          <button class="btn btn-success" id="exportRecordBtn" style="padding:8px 12px; font-size:0.88rem; white-space:nowrap;">📤 立即匯出</button>
         </div>
-        <div class="export-status" id="exportStatus"></div>
+        <div class="export-status" id="exportStatus">作答後會自動同步到雲端紀錄表</div>
       </div>
     </section>
 
@@ -549,6 +651,12 @@
 
     <section class="panel">
       <div class="filters">
+        <div class="field">
+          <label for="stageSelect">階段 (國小國中)</label>
+          <select id="stageSelect">
+            <option value="全部">全部階段</option>
+          </select>
+        </div>
         <div class="field">
           <label for="gradeSelect">年級 (grade)</label>
           <select id="gradeSelect">
@@ -593,12 +701,14 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzGCwZaxGIzVddfr1OnAE-5KXOMLO92SOCIccvA6E1vtO5ouSFI7gzj_JPYNni5mD31/exec";
-    const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v2";
-    const STUDENT_NAME_KEY = "youhua_student_name_v2";
-    const DAILY_RECORD_KEY = "youhua_daily_record_v2";
+    const LOGIN_PASS = "4433221";
+    const AUTH_KEY = "youhua_auth_user_v3";
+    const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v3";
+    const DAILY_RECORD_KEY = "youhua_daily_record_v3";
 
     const FALLBACK_QUESTIONS = [
       {
+        "國小國中": "國中",
         subject: "國文",
         grade: "七上",
         unit: "第一課 雅量",
@@ -611,6 +721,7 @@
         explanation: "〈雅量〉主旨強調人與人相處需要尊重彼此差異，具備包容的雅量，才能減少衝突。"
       },
       {
+        "國小國中": "國中",
         subject: "社會",
         grade: "七上",
         unit: "台灣的位置",
@@ -624,6 +735,7 @@
       }
     ];
 
+    let currentUser = null;
     let allQuestions = [];
     let filteredQuestions = [];
     let currentIndex = 0;
@@ -633,9 +745,18 @@
     let currentSubject = "全部";
     let wrongIds = new Set(JSON.parse(localStorage.getItem(WRONG_STORAGE_KEY) || "[]"));
 
+    const loginOverlay = document.getElementById("loginOverlay");
+    const loginForm = document.getElementById("loginForm");
+    const loginName = document.getElementById("loginName");
+    const loginEmail = document.getElementById("loginEmail");
+    const loginPassword = document.getElementById("loginPassword");
+    const loginError = document.getElementById("loginError");
+    const logoutBtn = document.getElementById("logoutBtn");
+
     const statusText = document.getElementById("statusText");
     const totalBadge = document.getElementById("totalBadge");
     const subjectTabsEl = document.getElementById("subjectTabs");
+    const stageSelect = document.getElementById("stageSelect");
     const gradeSelect = document.getElementById("gradeSelect");
     const unitSelect = document.getElementById("unitSelect");
     const typeSelect = document.getElementById("typeSelect");
@@ -666,12 +787,23 @@
       if (raw && raw.date === today) {
         return {
           date: today,
+          loginTime: raw.loginTime || new Date().toLocaleString("zh-TW", { hour12: false }),
           uniqueIds: Array.isArray(raw.uniqueIds) ? raw.uniqueIds : [],
+          subjects: Array.isArray(raw.subjects) ? raw.subjects : [],
           units: Array.isArray(raw.units) ? raw.units : [],
+          wrongQuestions: Array.isArray(raw.wrongQuestions) ? raw.wrongQuestions : [],
           seconds: Number(raw.seconds || 0)
         };
       }
-      const fresh = { date: today, uniqueIds: [], units: [], seconds: 0 };
+      const fresh = {
+        date: today,
+        loginTime: new Date().toLocaleString("zh-TW", { hour12: false }),
+        uniqueIds: [],
+        subjects: [],
+        units: [],
+        wrongQuestions: [],
+        seconds: 0
+      };
       localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(fresh));
       return fresh;
     }
@@ -681,6 +813,55 @@
     function saveDailyRecord() {
       localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(dailyRecord));
     }
+
+    /* 登入邏輯 */
+    function initAuth() {
+      const saved = localStorage.getItem(AUTH_KEY);
+      if (saved) {
+        try {
+          currentUser = JSON.parse(saved);
+          studentNameInput.value = `${currentUser.name} (${currentUser.email})`;
+          loginOverlay.style.display = "none";
+          return;
+        } catch (e) {}
+      }
+      loginOverlay.style.display = "flex";
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = loginName.value.trim();
+      const email = loginEmail.value.trim();
+      const pass = loginPassword.value.trim();
+
+      if (!name || !email) {
+        loginError.textContent = "請填寫姓名與 Email";
+        return;
+      }
+      if (pass !== LOGIN_PASS) {
+        loginError.textContent = "密碼錯誤，請洽老師 @hni0422f";
+        return;
+      }
+
+      currentUser = { name, email };
+      localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
+      dailyRecord.loginTime = new Date().toLocaleString("zh-TW", { hour12: false });
+      saveDailyRecord();
+
+      studentNameInput.value = `${name} (${email})`;
+      loginError.textContent = "";
+      loginOverlay.style.display = "none";
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      if (confirm("確定要登出嗎？（登出前會先自動匯出目前紀錄）")) {
+        exportRecordToSheet(true);
+        localStorage.removeItem(AUTH_KEY);
+        currentUser = null;
+        loginPassword.value = "";
+        loginOverlay.style.display = "flex";
+      }
+    });
 
     function formatDuration(totalSec) {
       const sec = Math.max(0, Math.floor(totalSec));
@@ -708,59 +889,71 @@
       dailyCheerEl.textContent = getCheerMessage(uniqueCount);
     }
 
-    function recordAnsweredQuestion(q) {
+    function recordAnsweredQuestion(q, isCorrect) {
       const today = getTodayKey();
       if (dailyRecord.date !== today) {
-        dailyRecord = { date: today, uniqueIds: [], units: [], seconds: 0 };
+        dailyRecord = loadDailyRecord();
       }
       if (!dailyRecord.uniqueIds.includes(q.id)) {
         dailyRecord.uniqueIds.push(q.id);
+      }
+      if (q.subject && !dailyRecord.subjects.includes(q.subject)) {
+        dailyRecord.subjects.push(q.subject);
       }
       const unitLabel = `${q.subject}-${q.unit}`;
       if (!dailyRecord.units.includes(unitLabel)) {
         dailyRecord.units.push(unitLabel);
       }
+      if (!isCorrect) {
+        const shortQ = `[${q.subject}/${q.unit}] ${q.question.slice(0, 35)}`;
+        if (!dailyRecord.wrongQuestions.includes(shortQ)) {
+          dailyRecord.wrongQuestions.push(shortQ);
+        }
+      }
       saveDailyRecord();
       updateDailyUI();
+
+      // 每次作答自動匯出紀錄到試算表
+      exportRecordToSheet(true);
     }
 
     setInterval(() => {
-      if (!document.hidden) {
+      if (!document.hidden && currentUser) {
         const today = getTodayKey();
         if (dailyRecord.date !== today) {
-          dailyRecord = { date: today, uniqueIds: [], units: [], seconds: 0 };
+          dailyRecord = loadDailyRecord();
         }
         dailyRecord.seconds += 1;
         todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
         if (dailyRecord.seconds % 5 === 0) {
           saveDailyRecord();
         }
+        // 每 2 分鐘自動同步一次時數
+        if (dailyRecord.seconds % 120 === 0) {
+          exportRecordToSheet(true);
+        }
       }
     }, 1000);
 
-    studentNameInput.value = localStorage.getItem(STUDENT_NAME_KEY) || "";
-    studentNameInput.addEventListener("input", () => {
-      localStorage.setItem(STUDENT_NAME_KEY, studentNameInput.value.trim());
-    });
+    async function exportRecordToSheet(isAuto = false) {
+      if (!currentUser) return;
 
-    async function exportRecordToSheet() {
-      const name = studentNameInput.value.trim();
-      if (!name) {
-        exportStatus.textContent = "⚠️ 請先輸入學生姓名再匯出！";
-        studentNameInput.focus();
-        return;
+      if (!isAuto) {
+        exportRecordBtn.disabled = true;
+        exportStatus.textContent = "正在匯出到 Google 試算表...";
       }
 
-      exportRecordBtn.disabled = true;
-      exportStatus.textContent = "正在匯出到 Google 試算表...";
-
+      const minutes = (dailyRecord.seconds / 60).toFixed(1);
       const payload = {
         action: "logStudentRecord",
-        student: name,
-        durationText: formatDuration(dailyRecord.seconds),
-        units: dailyRecord.units.length > 0 ? dailyRecord.units.join("、") : "尚未作答",
+        student: currentUser.name,
+        email: currentUser.email,
+        loginTime: dailyRecord.loginTime,
+        durationMinutes: Number(minutes),
+        subjects: dailyRecord.subjects.length > 0 ? dailyRecord.subjects.join("、") : "尚未作答",
         totalUniqueQuestions: dailyRecord.uniqueIds.length,
-        date: new Date().toLocaleString("zh-TW", { hour12: false })
+        wrongCount: dailyRecord.wrongQuestions.length,
+        wrongDetails: dailyRecord.wrongQuestions.join(" | ")
       };
 
       try {
@@ -770,15 +963,33 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        exportStatus.textContent = `✅ 已送出「${name}」今日紀錄（共 ${payload.totalUniqueQuestions} 題）`;
+        exportStatus.textContent = `✅ 已${isAuto ? "自動" : ""}同步「${currentUser.name}」紀錄（${payload.totalUniqueQuestions} 題 / 錯 ${payload.wrongCount} 題）`;
       } catch (err) {
         exportStatus.textContent = "❌ 匯出失敗，請檢查網路或 Apps Script 部署設定。";
       } finally {
-        exportRecordBtn.disabled = false;
+        if (!isAuto) exportRecordBtn.disabled = false;
       }
     }
 
-    exportRecordBtn.addEventListener("click", exportRecordToSheet);
+    exportRecordBtn.addEventListener("click", () => exportRecordToSheet(false));
+
+    window.addEventListener("beforeunload", () => {
+      if (currentUser && dailyRecord.uniqueIds.length > 0) {
+        const minutes = Number((dailyRecord.seconds / 60).toFixed(1));
+        const payload = JSON.stringify({
+          action: "logStudentRecord",
+          student: currentUser.name,
+          email: currentUser.email,
+          loginTime: dailyRecord.loginTime,
+          durationMinutes: minutes,
+          subjects: dailyRecord.subjects.join("、") || "尚未作答",
+          totalUniqueQuestions: dailyRecord.uniqueIds.length,
+          wrongCount: dailyRecord.wrongQuestions.length,
+          wrongDetails: dailyRecord.wrongQuestions.join(" | ")
+        });
+        navigator.sendBeacon(API_URL, new Blob([payload], { type: "text/plain;charset=utf-8" }));
+      }
+    });
 
     function normalizeQuestion(raw, idx) {
       const optA = String(raw.optA ?? "").trim();
@@ -792,6 +1003,7 @@
         { key: "D", text: optD }
       ].filter(o => o.text !== "");
 
+      const stage = String(raw["國小國中"] ?? raw.stage ?? "").trim() || "未分類階段";
       const subject = String(raw.subject ?? "").trim() || "未分類";
       const grade = String(raw.grade ?? "").trim() || "未分年級";
       const unit = String(raw.unit ?? "").trim() || "未分單元";
@@ -800,10 +1012,11 @@
       const explanation = String(raw.explanation ?? "").trim();
 
       const type = options.length > 0 ? "選擇題" : "填充題";
-      const stableId = String(raw.id || `${subject}|${grade}|${unit}|${question}`).trim();
+      const stableId = String(raw.id || `${stage}|${subject}|${grade}|${unit}|${question}`).trim();
 
       return {
         id: stableId || `q-${idx + 1}`,
+        stage,
         subject,
         grade,
         unit,
@@ -850,7 +1063,7 @@
           subjectTabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           currentSubject = btn.dataset.subject;
-          populateGradeOptions(true);
+          populateStageOptions(true);
           applyFilters(false);
         });
       });
@@ -878,7 +1091,7 @@
 
       totalBadge.textContent = `共 ${allQuestions.length} 題`;
       renderSubjectTabs();
-      populateGradeOptions(true);
+      populateStageOptions(true);
       applyFilters(false);
     }
 
@@ -898,8 +1111,21 @@
       return allQuestions.filter(q => q.subject === currentSubject);
     }
 
-    function populateGradeOptions(reset = false) {
+    function populateStageOptions(reset = false) {
       const pool = getBasePoolBySubject();
+      const stages = [...new Set(pool.map(q => q.stage))];
+      const prev = reset ? "全部" : stageSelect.value;
+      stageSelect.innerHTML = `<option value="全部">全部階段</option>` +
+        stages.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      stageSelect.value = stages.includes(prev) ? prev : "全部";
+      populateGradeOptions(reset);
+    }
+
+    function populateGradeOptions(reset = false) {
+      let pool = getBasePoolBySubject();
+      if (stageSelect.value !== "全部") {
+        pool = pool.filter(q => q.stage === stageSelect.value);
+      }
       const grades = [...new Set(pool.map(q => q.grade))];
       const prev = reset ? "全部" : gradeSelect.value;
       gradeSelect.innerHTML = `<option value="全部">全部年級</option>` +
@@ -910,6 +1136,9 @@
 
     function populateUnitOptions(reset = false) {
       let pool = getBasePoolBySubject();
+      if (stageSelect.value !== "全部") {
+        pool = pool.filter(q => q.stage === stageSelect.value);
+      }
       if (gradeSelect.value !== "全部") {
         pool = pool.filter(q => q.grade === gradeSelect.value);
       }
@@ -931,6 +1160,9 @@
 
     function applyFilters(shouldShuffle = false) {
       let pool = getBasePoolBySubject();
+      if (stageSelect.value !== "全部") {
+        pool = pool.filter(q => q.stage === stageSelect.value);
+      }
       if (gradeSelect.value !== "全部") {
         pool = pool.filter(q => q.grade === gradeSelect.value);
       }
@@ -972,7 +1204,7 @@
         quizArea.innerHTML = `
           <div class="empty-state">
             <p style="font-size:1.1rem; font-weight:700; color:var(--primary-dark);">目前這個條件下沒有題目</p>
-            <p>請切換其他年級、單元或題型再試試看。</p>
+            <p>請切換其他階段、年級、單元或題型再試試看。</p>
           </div>`;
         return;
       }
@@ -1012,6 +1244,7 @@
 
       quizArea.innerHTML = `
         <div class="question-meta">
+          <span class="badge">${escapeHtml(q.stage)}</span>
           <span class="badge">${escapeHtml(q.subject)}</span>
           <span class="badge">${escapeHtml(q.grade)}</span>
           <span class="badge">${escapeHtml(q.unit)}</span>
@@ -1067,11 +1300,12 @@
       if (answeredCurrent) return;
       answeredCurrent = true;
       answeredCount++;
-      recordAnsweredQuestion(q);
 
       const selectedUpper = String(selectedKey || "").trim().toUpperCase();
       const correctKey = resolveMcCorrectKey(q);
       const isCorrect = selectedUpper === correctKey;
+
+      recordAnsweredQuestion(q, isCorrect);
 
       document.querySelectorAll(".option-btn").forEach(btn => {
         btn.disabled = true;
@@ -1094,10 +1328,11 @@
       if (!cleaned) return;
       answeredCurrent = true;
       answeredCount++;
-      recordAnsweredQuestion(q);
 
       const target = String(q.fillAnswer || "").trim();
       const isCorrect = cleaned.toLowerCase() === target.toLowerCase();
+
+      recordAnsweredQuestion(q, isCorrect);
 
       document.getElementById("fillInput").disabled = true;
       document.getElementById("submitFillBtn").disabled = true;
@@ -1135,6 +1370,11 @@
       renderQuestion();
     }
 
+    stageSelect.addEventListener("change", () => {
+      populateGradeOptions(true);
+      applyFilters(false);
+    });
+
     gradeSelect.addEventListener("change", () => {
       populateUnitOptions(true);
       applyFilters(false);
@@ -1154,7 +1394,7 @@
     });
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Enter" && answeredCurrent) {
+      if (e.key === "Enter" && answeredCurrent && !loginOverlay.offsetParent) {
         const nextBtn = document.getElementById("nextBtn");
         if (nextBtn && nextBtn.style.display !== "none") {
           goNext();
@@ -1162,6 +1402,7 @@
       }
     });
 
+    initAuth();
     updateDailyUI();
     loadQuestions();
   </script>

@@ -912,8 +912,6 @@
       }
       saveDailyRecord();
       updateDailyUI();
-
-      // 每次作答自動匯出紀錄到試算表
       exportRecordToSheet(true);
     }
 
@@ -928,7 +926,6 @@
         if (dailyRecord.seconds % 5 === 0) {
           saveDailyRecord();
         }
-        // 每 2 分鐘自動同步一次時數
         if (dailyRecord.seconds % 120 === 0) {
           exportRecordToSheet(true);
         }
@@ -1073,9 +1070,24 @@
       statusText.textContent = "正在從 Google 試算表同步題庫...";
       try {
         const sep = API_URL.includes("?") ? "&" : "?";
-        const res = await fetch(`${API_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
-        const data = await res.json();
-        const items = Array.isArray(data) ? data : (data.items || []);
+        const res = await fetch(`${API_URL}${sep}_t=${Date.now()}`, {
+          method: "GET",
+          redirect: "follow"
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error("回傳內容不是 JSON（請確認 Apps Script 權限設為「所有人」）");
+        }
+
+        const items = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.items) ? data.items : (Array.isArray(data.data) ? data.data : []));
 
         if (items.length > 0) {
           allQuestions = items.map(normalizeQuestion).filter(q => q.question !== "");
@@ -1085,8 +1097,9 @@
           statusText.textContent = "⚠️ 雲端試算表目前無題目，暫時顯示範例題。";
         }
       } catch (err) {
+        console.error("雲端讀取失敗：", err);
         allQuestions = FALLBACK_QUESTIONS.map(normalizeQuestion);
-        statusText.textContent = "⚠️ 雲端讀取失敗，暫時顯示內建範例題。";
+        statusText.textContent = `⚠️ 雲端讀取失敗（${err.message}），暫時顯示內建範例題。`;
       }
 
       totalBadge.textContent = `共 ${allQuestions.length} 題`;

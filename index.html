@@ -175,12 +175,6 @@
     }
     .btn-primary:hover { background: var(--primary-dark); }
 
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-    .btn-success:hover { background: #047857; }
-
     .btn-outline {
       background: #fff;
       color: var(--primary-dark);
@@ -217,6 +211,8 @@
       display: flex;
       align-items: center;
       gap: 18px;
+      flex: 1;
+      min-width: 280px;
     }
 
     .daily-circle {
@@ -240,7 +236,7 @@
     }
 
     .daily-unit-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       margin-top: 4px;
       opacity: 0.95;
       font-weight: 600;
@@ -261,50 +257,73 @@
 
     .daily-meta {
       font-size: 0.85rem;
-      opacity: 0.9;
+      opacity: 0.92;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .daily-student-box {
+    .milestone-bar-wrap {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      max-width: 360px;
+    }
+
+    .milestone-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #fef08a;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .achievement-box {
       background: rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 16px;
-      padding: 12px 14px;
-      min-width: 260px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      min-width: 270px;
       flex: 1;
-      max-width: 340px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      max-width: 380px;
     }
 
-    .daily-student-box label {
-      font-size: 0.82rem;
+    .achievement-title {
+      font-size: 0.9rem;
       font-weight: 700;
-      color: #fff;
-    }
-
-    .daily-student-row {
+      margin-bottom: 8px;
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge-shelf {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
+      min-height: 44px;
+      align-items: center;
     }
 
-    .daily-student-row input {
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.92rem;
-      flex: 1;
-      min-width: 110px;
+    .badge-item {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary-dark);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
     }
 
-    .export-status {
-      font-size: 0.78rem;
-      color: #fef08a;
-      min-height: 16px;
+    .badge-empty {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.9);
     }
 
     .status-bar {
@@ -374,7 +393,7 @@
 
     .filters {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 12px;
       align-items: end;
     }
@@ -559,6 +578,27 @@
       color: var(--muted);
     }
 
+    /* 解鎖徽章彈窗 */
+    .reward-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: 0 16px 36px rgba(91, 33, 182, 0.25);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 9998;
+      max-width: 340px;
+    }
+    .reward-toast.show { display: flex; }
+    .reward-emoji { font-size: 2.2rem; }
+    .reward-text strong { display: block; color: var(--primary-dark); font-size: 1rem; }
+    .reward-text span { font-size: 0.85rem; color: var(--muted); }
+
     footer {
       text-align: center;
       padding: 18px 16px 26px;
@@ -570,7 +610,7 @@
       .daily-hero { padding: 18px 16px; }
       .daily-circle { width: 82px; height: 82px; }
       .daily-number { font-size: 1.9rem; }
-      .daily-student-box { max-width: 100%; width: 100%; }
+      .achievement-box { max-width: 100%; width: 100%; }
     }
   </style>
 </head>
@@ -580,7 +620,7 @@
   <div class="login-overlay" id="loginOverlay">
     <div class="login-card">
       <h2>優華國中小刷題網</h2>
-      <p class="login-sub">請登入後開始練習（成績將自動紀錄）</p>
+      <p class="login-sub">請登入後開始練習（錯題與成就將自動保存）</p>
       <form id="loginForm">
         <div class="login-field">
           <label for="loginName">學生姓名</label>
@@ -605,7 +645,7 @@
     <div class="header-inner">
       <div class="brand">
         <h1>優華國中小刷題網</h1>
-        <p>自動依試算表科目分類｜國小國中・年級與單元分層練習・自動匯出成績</p>
+        <p>自動依試算表科目分類｜自選題數・錯題再練・50題解鎖可愛徽章</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-white" id="syncBtn">🔄 同步雲端題庫</button>
@@ -623,22 +663,27 @@
           <div class="daily-unit-label">今日不重複題</div>
         </div>
         <div class="daily-info">
-          <h2>🔥 今天練習總題數</h2>
-          <p class="daily-cheer" id="dailyCheer">開始你的第一題吧！同一題重複練習不重複計算喔！</p>
+          <h2>🏅 每日成就欄</h2>
+          <p class="daily-cheer" id="dailyCheer">今天不限科目刷滿 50 題（重複不算），解鎖可愛徽章！</p>
           <div class="daily-meta">
-            <span>⏱️ 今日練習時數：<strong id="todayDurationText">0 分 0 秒</strong></span>
-            <span>📚 今日單元數：<strong id="todayUnitCount">0</strong> 個</span>
+            <span>👤 <strong id="studentLabel">尚未登入</strong></span>
+            <span>⏱️ 今日時數：<strong id="todayDurationText">0 分 0 秒</strong></span>
+            <span>🎯 距下一枚：<strong id="nextMilestoneText">50 題</strong></span>
+          </div>
+          <div class="milestone-bar-wrap">
+            <div class="milestone-bar-fill" id="milestoneBarFill"></div>
           </div>
         </div>
       </div>
 
-      <div class="daily-student-box">
-        <label for="studentNameInput">👤 目前登入學生（自動匯出至試算表）</label>
-        <div class="daily-student-row">
-          <input type="text" id="studentNameInput" placeholder="請輸入姓名" readonly />
-          <button class="btn btn-success" id="exportRecordBtn" style="padding:8px 12px; font-size:0.88rem; white-space:nowrap;">📤 立即匯出</button>
+      <div class="achievement-box">
+        <div class="achievement-title">
+          <span>✨ 已解鎖徽章</span>
+          <span id="badgeCountText">0 枚</span>
         </div>
-        <div class="export-status" id="exportStatus">作答後會自動同步到雲端紀錄表</div>
+        <div class="badge-shelf" id="badgeShelf">
+          <span class="badge-empty">尚未解鎖徽章，加油刷滿 50 題！</span>
+        </div>
       </div>
     </section>
 
@@ -677,9 +722,19 @@
             <option value="填充題">填充題</option>
           </select>
         </div>
+        <div class="field">
+          <label for="limitSelect">每次題數</label>
+          <select id="limitSelect">
+            <option value="10" selected>10 題</option>
+            <option value="20">20 題</option>
+            <option value="30">30 題</option>
+            <option value="50">50 題</option>
+            <option value="ALL">全部題目</option>
+          </select>
+        </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-primary" id="startBtn" style="flex:1;">開始／重新出題</button>
-          <button class="btn btn-outline" id="shuffleBtn" title="隨機洗牌">🔀</button>
+          <button class="btn btn-outline" id="shuffleBtn" title="隨機抽題洗牌">🔀</button>
         </div>
       </div>
     </section>
@@ -695,6 +750,14 @@
     </section>
   </main>
 
+  <div class="reward-toast" id="rewardToast">
+    <div class="reward-emoji" id="rewardEmoji">🐶</div>
+    <div class="reward-text">
+      <strong id="rewardTitle">解鎖新徽章！</strong>
+      <span id="rewardDesc">今日不重複滿 50 題</span>
+    </div>
+  </div>
+
   <footer>
     優華數位學習｜優華國中小刷題網
   </footer>
@@ -702,9 +765,26 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzGCwZaxGIzVddfr1OnAE-5KXOMLO92SOCIccvA6E1vtO5ouSFI7gzj_JPYNni5mD31/exec";
     const LOGIN_PASS = "4433221";
-    const AUTH_KEY = "youhua_auth_user_v3";
-    const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v3";
-    const DAILY_RECORD_KEY = "youhua_daily_record_v3";
+    const AUTH_KEY = "youhua_auth_user_v4";
+    const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v4";
+    const DAILY_RECORD_KEY = "youhua_daily_record_v4";
+    const BADGE_POOL_KEY = "youhua_badge_pool_order_v4";
+    const MILESTONE_STEP = 50;
+
+    const CUTE_BADGES = [
+      { emoji: "🐶", name: "元氣柯基" },
+      { emoji: "🐱", name: "喵喵學霸" },
+      { emoji: "🐹", name: "倉鼠衝刺王" },
+      { emoji: "🦊", name: "機智小狐狸" },
+      { emoji: "🐼", name: "圓滾滾熊貓" },
+      { emoji: "🐨", name: "專注無尾熊" },
+      { emoji: "🐧", name: "冰原小企鵝" },
+      { emoji: "🐰", name: "跳躍兔兔" },
+      { emoji: "🦔", name: "刺蝟小尖兵" },
+      { emoji: "🦦", name: "河獺小博士" },
+      { emoji: "🦄", name: "夢幻獨角獸" },
+      { emoji: "🐥", name: "破殼小雞" }
+    ];
 
     const FALLBACK_QUESTIONS = [
       {
@@ -753,6 +833,7 @@
     const loginError = document.getElementById("loginError");
     const logoutBtn = document.getElementById("logoutBtn");
 
+    const studentLabel = document.getElementById("studentLabel");
     const statusText = document.getElementById("statusText");
     const totalBadge = document.getElementById("totalBadge");
     const subjectTabsEl = document.getElementById("subjectTabs");
@@ -760,18 +841,24 @@
     const gradeSelect = document.getElementById("gradeSelect");
     const unitSelect = document.getElementById("unitSelect");
     const typeSelect = document.getElementById("typeSelect");
+    const limitSelect = document.getElementById("limitSelect");
     const quizArea = document.getElementById("quizArea");
     const progressPill = document.getElementById("progressPill");
     const scorePill = document.getElementById("scorePill");
     const accuracyPill = document.getElementById("accuracyPill");
 
-    const studentNameInput = document.getElementById("studentNameInput");
-    const exportRecordBtn = document.getElementById("exportRecordBtn");
-    const exportStatus = document.getElementById("exportStatus");
     const todayUniqueCountEl = document.getElementById("todayUniqueCount");
     const todayDurationTextEl = document.getElementById("todayDurationText");
-    const todayUnitCountEl = document.getElementById("todayUnitCount");
+    const nextMilestoneTextEl = document.getElementById("nextMilestoneText");
+    const milestoneBarFillEl = document.getElementById("milestoneBarFill");
+    const badgeCountTextEl = document.getElementById("badgeCountText");
+    const badgeShelfEl = document.getElementById("badgeShelf");
     const dailyCheerEl = document.getElementById("dailyCheer");
+
+    const rewardToast = document.getElementById("rewardToast");
+    const rewardEmoji = document.getElementById("rewardEmoji");
+    const rewardTitle = document.getElementById("rewardTitle");
+    const rewardDesc = document.getElementById("rewardDesc");
 
     function getTodayKey() {
       const d = new Date();
@@ -787,21 +874,15 @@
       if (raw && raw.date === today) {
         return {
           date: today,
-          loginTime: raw.loginTime || new Date().toLocaleString("zh-TW", { hour12: false }),
           uniqueIds: Array.isArray(raw.uniqueIds) ? raw.uniqueIds : [],
-          subjects: Array.isArray(raw.subjects) ? raw.subjects : [],
-          units: Array.isArray(raw.units) ? raw.units : [],
-          wrongQuestions: Array.isArray(raw.wrongQuestions) ? raw.wrongQuestions : [],
+          earnedBadges: Array.isArray(raw.earnedBadges) ? raw.earnedBadges : [],
           seconds: Number(raw.seconds || 0)
         };
       }
       const fresh = {
         date: today,
-        loginTime: new Date().toLocaleString("zh-TW", { hour12: false }),
         uniqueIds: [],
-        subjects: [],
-        units: [],
-        wrongQuestions: [],
+        earnedBadges: [],
         seconds: 0
       };
       localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(fresh));
@@ -814,12 +895,62 @@
       localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(dailyRecord));
     }
 
+    function getNextBadgeFromPool() {
+      const usedNames = new Set(dailyRecord.earnedBadges.map(b => b.name));
+      let pool = JSON.parse(localStorage.getItem(BADGE_POOL_KEY) || "null");
+      if (!Array.isArray(pool) || pool.length === 0) {
+        pool = shuffleArray(CUTE_BADGES);
+      }
+      let chosen = pool.find(b => !usedNames.has(b.name));
+      if (!chosen) {
+        pool = shuffleArray(CUTE_BADGES);
+        chosen = pool[0];
+      }
+      const remaining = pool.filter(b => b.name !== chosen.name);
+      localStorage.setItem(BADGE_POOL_KEY, JSON.stringify(remaining));
+      return chosen;
+    }
+
+    function showRewardToast(badge, milestoneCount) {
+      rewardEmoji.textContent = badge.emoji;
+      rewardTitle.textContent = `解鎖新徽章：${badge.name}！`;
+      rewardDesc.textContent = `今日不重複累計達 ${milestoneCount} 題`;
+      rewardToast.classList.add("show");
+      clearTimeout(showRewardToast._timer);
+      showRewardToast._timer = setTimeout(() => {
+        rewardToast.classList.remove("show");
+      }, 4200);
+    }
+
+    function checkAndGrantBadges() {
+      const uniqueCount = dailyRecord.uniqueIds.length;
+      const targetBadgeCount = Math.floor(uniqueCount / MILESTONE_STEP);
+      let granted = false;
+
+      while (dailyRecord.earnedBadges.length < targetBadgeCount) {
+        const badge = getNextBadgeFromPool();
+        const milestone = (dailyRecord.earnedBadges.length + 1) * MILESTONE_STEP;
+        const record = {
+          emoji: badge.emoji,
+          name: badge.name,
+          milestone
+        };
+        dailyRecord.earnedBadges.push(record);
+        granted = true;
+        showRewardToast(record, milestone);
+      }
+
+      if (granted) {
+        saveDailyRecord();
+      }
+    }
+
     function initAuth() {
       const saved = localStorage.getItem(AUTH_KEY);
       if (saved) {
         try {
           currentUser = JSON.parse(saved);
-          studentNameInput.value = `${currentUser.name} (${currentUser.email})`;
+          studentLabel.textContent = currentUser.name;
           loginOverlay.style.display = "none";
           return;
         } catch (e) {}
@@ -844,19 +975,16 @@
 
       currentUser = { name, email };
       localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
-      dailyRecord.loginTime = new Date().toLocaleString("zh-TW", { hour12: false });
-      saveDailyRecord();
-
-      studentNameInput.value = `${name} (${email})`;
+      studentLabel.textContent = name;
       loginError.textContent = "";
       loginOverlay.style.display = "none";
     });
 
     logoutBtn.addEventListener("click", () => {
-      if (confirm("確定要登出嗎？（登出前會先自動匯出目前紀錄）")) {
-        exportRecordToSheet(true);
+      if (confirm("確定要登出嗎？")) {
         localStorage.removeItem(AUTH_KEY);
         currentUser = null;
+        studentLabel.textContent = "尚未登入";
         loginPassword.value = "";
         loginOverlay.style.display = "flex";
       }
@@ -871,47 +999,44 @@
       return `${m} 分 ${s} 秒`;
     }
 
-    function getCheerMessage(count) {
-      if (count === 0) return "開始你的第一題吧！同一題重複練習不重複計算喔！";
-      if (count < 10) return "很棒的開始！繼續加油，朝 10 題邁進 💪";
-      if (count < 30) return "手感來了！你已經超過 10 題囉，保持專注 🌟";
-      if (count < 50) return "太厲害了！突破 30 題，離目標越來越近 🚀";
-      if (count < 80) return "超強學霸模式啟動！今天已刷滿 50 題以上 🔥";
-      return "傳奇等級！今天已經完成 80 題以上，給自己一個大讚 🏆";
-    }
-
     function updateDailyUI() {
       const uniqueCount = dailyRecord.uniqueIds.length;
+      const remainder = uniqueCount % MILESTONE_STEP;
+      const needed = remainder === 0 && uniqueCount > 0 ? MILESTONE_STEP : MILESTONE_STEP - remainder;
+      const progressPct = remainder === 0 && uniqueCount > 0 ? 100 : (remainder / MILESTONE_STEP) * 100;
+
       todayUniqueCountEl.textContent = uniqueCount;
       todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
-      todayUnitCountEl.textContent = dailyRecord.units.length;
-      dailyCheerEl.textContent = getCheerMessage(uniqueCount);
+      nextMilestoneTextEl.textContent = `${needed} 題`;
+      milestoneBarFillEl.style.width = `${progressPct}%`;
+
+      badgeCountTextEl.textContent = `${dailyRecord.earnedBadges.length} 枚`;
+      if (dailyRecord.earnedBadges.length === 0) {
+        badgeShelfEl.innerHTML = `<span class="badge-empty">尚未解鎖徽章，加油刷滿 50 題！</span>`;
+      } else {
+        badgeShelfEl.innerHTML = dailyRecord.earnedBadges
+          .map(b => `<span class="badge-item" title="${b.milestone} 題解鎖">${b.emoji} ${escapeHtml(b.name)}</span>`)
+          .join("");
+      }
+
+      if (dailyRecord.earnedBadges.length > 0) {
+        dailyCheerEl.textContent = `太強了！今天已解鎖 ${dailyRecord.earnedBadges.length} 枚徽章，再 ${needed} 題解鎖下一枚！`;
+      } else {
+        dailyCheerEl.textContent = `今天不限科目刷滿 50 題（重複不算），再 ${needed} 題解鎖第一枚徽章！`;
+      }
     }
 
-    function recordAnsweredQuestion(q, isCorrect) {
+    function recordAnsweredQuestion(q) {
       const today = getTodayKey();
       if (dailyRecord.date !== today) {
         dailyRecord = loadDailyRecord();
       }
       if (!dailyRecord.uniqueIds.includes(q.id)) {
         dailyRecord.uniqueIds.push(q.id);
-      }
-      if (q.subject && !dailyRecord.subjects.includes(q.subject)) {
-        dailyRecord.subjects.push(q.subject);
-      }
-      const unitLabel = `${q.subject}-${q.unit}`;
-      if (!dailyRecord.units.includes(unitLabel)) {
-        dailyRecord.units.push(unitLabel);
-      }
-      if (!isCorrect) {
-        const shortQ = `[${q.subject}/${q.unit}] ${q.question.slice(0, 35)}`;
-        if (!dailyRecord.wrongQuestions.includes(shortQ)) {
-          dailyRecord.wrongQuestions.push(shortQ);
-        }
+        checkAndGrantBadges();
       }
       saveDailyRecord();
       updateDailyUI();
-      exportRecordToSheet(true);
     }
 
     setInterval(() => {
@@ -925,67 +1050,8 @@
         if (dailyRecord.seconds % 5 === 0) {
           saveDailyRecord();
         }
-        if (dailyRecord.seconds % 120 === 0) {
-          exportRecordToSheet(true);
-        }
       }
     }, 1000);
-
-    async function exportRecordToSheet(isAuto = false) {
-      if (!currentUser) return;
-
-      if (!isAuto) {
-        exportRecordBtn.disabled = true;
-        exportStatus.textContent = "正在匯出到 Google 試算表...";
-      }
-
-      const minutes = (dailyRecord.seconds / 60).toFixed(1);
-      const payload = {
-        action: "logStudentRecord",
-        student: currentUser.name,
-        email: currentUser.email,
-        loginTime: dailyRecord.loginTime,
-        durationMinutes: Number(minutes),
-        subjects: dailyRecord.subjects.length > 0 ? dailyRecord.subjects.join("、") : "尚未作答",
-        totalUniqueQuestions: dailyRecord.uniqueIds.length,
-        wrongCount: dailyRecord.wrongQuestions.length,
-        wrongDetails: dailyRecord.wrongQuestions.join(" | ")
-      };
-
-      try {
-        await fetch(API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        exportStatus.textContent = `✅ 已${isAuto ? "自動" : ""}同步「${currentUser.name}」紀錄（${payload.totalUniqueQuestions} 題 / 錯 ${payload.wrongCount} 題）`;
-      } catch (err) {
-        exportStatus.textContent = "❌ 匯出失敗，請檢查網路或 Apps Script 部署設定。";
-      } finally {
-        if (!isAuto) exportRecordBtn.disabled = false;
-      }
-    }
-
-    exportRecordBtn.addEventListener("click", () => exportRecordToSheet(false));
-
-    window.addEventListener("beforeunload", () => {
-      if (currentUser && dailyRecord.uniqueIds.length > 0) {
-        const minutes = Number((dailyRecord.seconds / 60).toFixed(1));
-        const payload = JSON.stringify({
-          action: "logStudentRecord",
-          student: currentUser.name,
-          email: currentUser.email,
-          loginTime: dailyRecord.loginTime,
-          durationMinutes: minutes,
-          subjects: dailyRecord.subjects.join("、") || "尚未作答",
-          totalUniqueQuestions: dailyRecord.uniqueIds.length,
-          wrongCount: dailyRecord.wrongQuestions.length,
-          wrongDetails: dailyRecord.wrongQuestions.join(" | ")
-        });
-        navigator.sendBeacon(API_URL, new Blob([payload], { type: "text/plain;charset=utf-8" }));
-      }
-    });
 
     function normalizeQuestion(raw, idx) {
       const optA = String(raw.optA ?? "").trim();
@@ -1073,9 +1139,7 @@
           method: "GET",
           redirect: "follow"
         });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
         let data;
         try {
@@ -1135,9 +1199,7 @@
 
     function populateGradeOptions(reset = false) {
       let pool = getBasePoolBySubject();
-      if (stageSelect.value !== "全部") {
-        pool = pool.filter(q => q.stage === stageSelect.value);
-      }
+      if (stageSelect.value !== "全部") pool = pool.filter(q => q.stage === stageSelect.value);
       const grades = [...new Set(pool.map(q => q.grade))];
       const prev = reset ? "全部" : gradeSelect.value;
       gradeSelect.innerHTML = `<option value="全部">全部年級</option>` +
@@ -1148,12 +1210,8 @@
 
     function populateUnitOptions(reset = false) {
       let pool = getBasePoolBySubject();
-      if (stageSelect.value !== "全部") {
-        pool = pool.filter(q => q.stage === stageSelect.value);
-      }
-      if (gradeSelect.value !== "全部") {
-        pool = pool.filter(q => q.grade === gradeSelect.value);
-      }
+      if (stageSelect.value !== "全部") pool = pool.filter(q => q.stage === stageSelect.value);
+      if (gradeSelect.value !== "全部") pool = pool.filter(q => q.grade === gradeSelect.value);
       const units = [...new Set(pool.map(q => q.unit))];
       const prev = reset ? "全部" : unitSelect.value;
       unitSelect.innerHTML = `<option value="全部">全部單元</option>` +
@@ -1172,20 +1230,20 @@
 
     function applyFilters(shouldShuffle = false) {
       let pool = getBasePoolBySubject();
-      if (stageSelect.value !== "全部") {
-        pool = pool.filter(q => q.stage === stageSelect.value);
-      }
-      if (gradeSelect.value !== "全部") {
-        pool = pool.filter(q => q.grade === gradeSelect.value);
-      }
-      if (unitSelect.value !== "全部") {
-        pool = pool.filter(q => q.unit === unitSelect.value);
-      }
-      if (typeSelect.value !== "全部") {
-        pool = pool.filter(q => q.type === typeSelect.value);
+      if (stageSelect.value !== "全部") pool = pool.filter(q => q.stage === stageSelect.value);
+      if (gradeSelect.value !== "全部") pool = pool.filter(q => q.grade === gradeSelect.value);
+      if (unitSelect.value !== "全部") pool = pool.filter(q => q.unit === unitSelect.value);
+      if (typeSelect.value !== "全部") pool = pool.filter(q => q.type === typeSelect.value);
+
+      if (shouldShuffle) pool = shuffleArray(pool);
+
+      const limitVal = limitSelect.value;
+      if (limitVal !== "ALL") {
+        const limitNum = Math.max(1, Number(limitVal) || 10);
+        pool = pool.slice(0, limitNum);
       }
 
-      filteredQuestions = shouldShuffle ? shuffleArray(pool) : pool;
+      filteredQuestions = pool;
       currentIndex = 0;
       correctCount = 0;
       answeredCount = 0;
@@ -1215,8 +1273,10 @@
       if (filteredQuestions.length === 0) {
         quizArea.innerHTML = `
           <div class="empty-state">
-            <p style="font-size:1.1rem; font-weight:700; color:var(--primary-dark);">目前這個條件下沒有題目</p>
-            <p>請切換其他階段、年級、單元或題型再試試看。</p>
+            <p style="font-size:1.1rem; font-weight:700; color:var(--primary-dark);">
+              ${currentSubject === "錯題本" ? "錯題本目前沒有題目 🎉" : "目前這個條件下沒有題目"}
+            </p>
+            <p>${currentSubject === "錯題本" ? "答錯的題目會自動收錄在這裡，隨時可再練習。" : "請切換其他階段、年級、單元或題型再試試看。"}</p>
           </div>`;
         return;
       }
@@ -1227,7 +1287,7 @@
           <div class="empty-state">
             <p style="font-size:1.4rem; font-weight:700; color:var(--primary-dark);">🎉 本回合練習完成！</p>
             <p style="font-size:1.1rem;">共作答 ${answeredCount} 題，答對 ${correctCount} 題，正確率 ${acc}%</p>
-            <button class="btn btn-primary" onclick="applyFilters(true)">🔀 洗牌再刷一次</button>
+            <button class="btn btn-primary" onclick="applyFilters(true)">🔀 抽下一組再刷一次</button>
           </div>`;
         return;
       }
@@ -1285,11 +1345,8 @@
         submitBtn.addEventListener("click", () => checkFillAnswer(q, input.value));
         input.addEventListener("keydown", e => {
           if (e.key === "Enter") {
-            if (!answeredCurrent) {
-              checkFillAnswer(q, input.value);
-            } else {
-              goNext();
-            }
+            if (!answeredCurrent) checkFillAnswer(q, input.value);
+            else goNext();
           }
         });
         input.focus();
@@ -1317,16 +1374,13 @@
       const correctKey = resolveMcCorrectKey(q);
       const isCorrect = selectedUpper === correctKey;
 
-      recordAnsweredQuestion(q, isCorrect);
+      recordAnsweredQuestion(q);
 
       document.querySelectorAll(".option-btn").forEach(btn => {
         btn.disabled = true;
         const keyUpper = btn.dataset.key.toUpperCase();
-        if (keyUpper === correctKey) {
-          btn.classList.add("correct");
-        } else if (keyUpper === selectedUpper && !isCorrect) {
-          btn.classList.add("wrong");
-        }
+        if (keyUpper === correctKey) btn.classList.add("correct");
+        else if (keyUpper === selectedUpper && !isCorrect) btn.classList.add("wrong");
       });
 
       const matchedOpt = q.options.find(o => o.key === correctKey);
@@ -1344,7 +1398,7 @@
       const target = String(q.fillAnswer || "").trim();
       const isCorrect = cleaned.toLowerCase() === target.toLowerCase();
 
-      recordAnsweredQuestion(q, isCorrect);
+      recordAnsweredQuestion(q);
 
       document.getElementById("fillInput").disabled = true;
       document.getElementById("submitFillBtn").disabled = true;
@@ -1362,7 +1416,9 @@
         correctCount++;
         wrongIds.delete(q.id);
         box.className = "feedback show correct";
-        title.textContent = "✅ 答對了！太棒了！";
+        title.textContent = currentSubject === "錯題本"
+          ? "✅ 答對了！已從錯題本移除"
+          : "✅ 答對了！太棒了！";
       } else {
         wrongIds.add(q.id);
         box.className = "feedback show wrong";
@@ -1394,6 +1450,7 @@
 
     unitSelect.addEventListener("change", () => applyFilters(false));
     typeSelect.addEventListener("change", () => applyFilters(false));
+    limitSelect.addEventListener("change", () => applyFilters(false));
     document.getElementById("startBtn").addEventListener("click", () => applyFilters(false));
     document.getElementById("shuffleBtn").addEventListener("click", () => applyFilters(true));
     document.getElementById("syncBtn").addEventListener("click", loadQuestions);
@@ -1408,9 +1465,7 @@
     document.addEventListener("keydown", e => {
       if (e.key === "Enter" && answeredCurrent && !loginOverlay.offsetParent) {
         const nextBtn = document.getElementById("nextBtn");
-        if (nextBtn && nextBtn.style.display !== "none") {
-          goNext();
-        }
+        if (nextBtn && nextBtn.style.display !== "none") goNext();
       }
     });
 

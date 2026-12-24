@@ -120,7 +120,7 @@
     }
 
     .header-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -186,7 +186,7 @@
     }
 
     main {
-      max-width: 960px;
+      max-width: 980px;
       width: 100%;
       margin: 24px auto;
       padding: 0 16px;
@@ -426,10 +426,17 @@
     .stats-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
       font-size: 0.9rem;
-      color: var(--muted);
+    }
+
+    .stats-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .stat-pill {
@@ -441,24 +448,60 @@
       color: var(--primary-dark);
     }
 
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-card.is-correct {
+      border-color: #6ee7b7;
+    }
+
+    .question-card.is-wrong {
+      border-color: #fca5a5;
+    }
+
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .question-num {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
     .question-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
     }
 
     .question-text {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       line-height: 1.65;
       font-weight: 600;
-      margin: 0 0 18px;
+      margin: 0 0 14px;
       white-space: pre-wrap;
     }
 
     .options-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 10px;
     }
 
@@ -468,13 +511,13 @@
       background: #fff;
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 1rem;
+      padding: 11px 14px;
+      font-size: 0.98rem;
       color: var(--text);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       transition: all 0.18s;
     }
 
@@ -484,9 +527,9 @@
     }
 
     .option-key {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
       background: var(--primary-light);
       color: var(--primary-dark);
       font-weight: 700;
@@ -520,7 +563,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .fill-box input {
@@ -529,8 +572,8 @@
     }
 
     .feedback {
-      margin-top: 18px;
-      padding: 16px;
+      margin-top: 14px;
+      padding: 14px 16px;
       border-radius: 14px;
       border: 1.5px solid transparent;
       display: none;
@@ -550,32 +593,42 @@
 
     .feedback-title {
       font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
+      font-size: 1rem;
+      margin-bottom: 4px;
     }
 
     .explanation {
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 6px;
+      padding-top: 6px;
       border-top: 1px dashed rgba(0, 0, 0, 0.12);
       color: var(--text);
       line-height: 1.6;
       white-space: pre-wrap;
+      font-size: 0.94rem;
     }
 
-    .quiz-footer {
+    .batch-footer {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-top: 20px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-top: 20px;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .empty-state {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       text-align: center;
-      padding: 40px 16px;
+      padding: 44px 18px;
       color: var(--muted);
+      box-shadow: var(--shadow);
     }
 
     /* 解鎖徽章彈窗 */
@@ -611,6 +664,7 @@
       .daily-circle { width: 82px; height: 82px; }
       .daily-number { font-size: 1.9rem; }
       .achievement-box { max-width: 100%; width: 100%; }
+      .options-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -645,7 +699,7 @@
     <div class="header-inner">
       <div class="brand">
         <h1>優華國中小刷題網</h1>
-        <p>自動依試算表科目分類｜自選題數・錯題再練・50題解鎖可愛徽章</p>
+        <p>同頁一次展開多題（如 20 題）｜免逐題按 Enter・錯題再練・50題解鎖可愛徽章</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-white" id="syncBtn">🔄 同步雲端題庫</button>
@@ -723,7 +777,7 @@
           </select>
         </div>
         <div class="field">
-          <label for="limitSelect">每次題數</label>
+          <label for="limitSelect">同頁顯示題數</label>
           <select id="limitSelect">
             <option value="10" selected>10 題</option>
             <option value="20">20 題</option>
@@ -740,12 +794,15 @@
     </section>
 
     <div class="stats-row">
-      <div class="stat-pill" id="progressPill">本回合進度：0 / 0</div>
-      <div class="stat-pill" id="scorePill">答對：0 題</div>
-      <div class="stat-pill" id="accuracyPill">正確率：0%</div>
+      <div class="stats-pills">
+        <div class="stat-pill" id="progressPill">已作答：0 / 0</div>
+        <div class="stat-pill" id="scorePill">答對：0 題</div>
+        <div class="stat-pill" id="accuracyPill">正確率：0%</div>
+      </div>
+      <button class="btn btn-outline" id="scrollTopBtn" style="padding:7px 14px; font-size:0.88rem;">⬆️ 回到頂部</button>
     </div>
 
-    <section class="panel" id="quizArea">
+    <section id="quizArea">
       <div class="empty-state">正在準備題目...</div>
     </section>
   </main>
@@ -817,11 +874,8 @@
 
     let currentUser = null;
     let allQuestions = [];
-    let filteredQuestions = [];
-    let currentIndex = 0;
-    let answeredCurrent = false;
-    let correctCount = 0;
-    let answeredCount = 0;
+    let batchQuestions = [];
+    let batchAnswers = new Map(); // q.id -> { selected, isCorrect }
     let currentSubject = "全部";
     let wrongIds = new Set(JSON.parse(localStorage.getItem(WRONG_STORAGE_KEY) || "[]"));
 
@@ -879,12 +933,7 @@
           seconds: Number(raw.seconds || 0)
         };
       }
-      const fresh = {
-        date: today,
-        uniqueIds: [],
-        earnedBadges: [],
-        seconds: 0
-      };
+      const fresh = { date: today, uniqueIds: [], earnedBadges: [], seconds: 0 };
       localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(fresh));
       return fresh;
     }
@@ -930,19 +979,13 @@
       while (dailyRecord.earnedBadges.length < targetBadgeCount) {
         const badge = getNextBadgeFromPool();
         const milestone = (dailyRecord.earnedBadges.length + 1) * MILESTONE_STEP;
-        const record = {
-          emoji: badge.emoji,
-          name: badge.name,
-          milestone
-        };
+        const record = { emoji: badge.emoji, name: badge.name, milestone };
         dailyRecord.earnedBadges.push(record);
         granted = true;
         showRewardToast(record, milestone);
       }
 
-      if (granted) {
-        saveDailyRecord();
-      }
+      if (granted) saveDailyRecord();
     }
 
     function initAuth() {
@@ -1028,9 +1071,7 @@
 
     function recordAnsweredQuestion(q) {
       const today = getTodayKey();
-      if (dailyRecord.date !== today) {
-        dailyRecord = loadDailyRecord();
-      }
+      if (dailyRecord.date !== today) dailyRecord = loadDailyRecord();
       if (!dailyRecord.uniqueIds.includes(q.id)) {
         dailyRecord.uniqueIds.push(q.id);
         checkAndGrantBadges();
@@ -1042,14 +1083,10 @@
     setInterval(() => {
       if (!document.hidden && currentUser) {
         const today = getTodayKey();
-        if (dailyRecord.date !== today) {
-          dailyRecord = loadDailyRecord();
-        }
+        if (dailyRecord.date !== today) dailyRecord = loadDailyRecord();
         dailyRecord.seconds += 1;
         todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
-        if (dailyRecord.seconds % 5 === 0) {
-          saveDailyRecord();
-        }
+        if (dailyRecord.seconds % 5 === 0) saveDailyRecord();
       }
     }, 1000);
 
@@ -1078,16 +1115,8 @@
 
       return {
         id: stableId || `q-${idx + 1}`,
-        stage,
-        subject,
-        grade,
-        unit,
-        question,
-        options,
-        fillAnswer: answer,
-        answer,
-        explanation,
-        type
+        stage, subject, grade, unit, question,
+        options, fillAnswer: answer, answer, explanation, type
       };
     }
 
@@ -1100,26 +1129,17 @@
       });
 
       const availableSubjects = Array.from(subjectCounts.keys());
-
-      if (
-        currentSubject !== "全部" &&
-        currentSubject !== "錯題本" &&
-        !availableSubjects.includes(currentSubject)
-      ) {
+      if (currentSubject !== "全部" && currentSubject !== "錯題本" && !availableSubjects.includes(currentSubject)) {
         currentSubject = "全部";
       }
 
       const tabsHtml = [
         `<button class="tab-btn ${currentSubject === "全部" ? "active" : ""}" data-subject="全部">全部科目</button>`,
-        ...availableSubjects.map(sub => {
-          const count = subjectCounts.get(sub);
-          return `<button class="tab-btn ${currentSubject === sub ? "active" : ""}" data-subject="${escapeHtml(sub)}">${escapeHtml(sub)} (${count})</button>`;
-        }),
+        ...availableSubjects.map(sub => `<button class="tab-btn ${currentSubject === sub ? "active" : ""}" data-subject="${escapeHtml(sub)}">${escapeHtml(sub)} (${subjectCounts.get(sub)})</button>`),
         `<button class="tab-btn ${currentSubject === "錯題本" ? "active" : ""}" data-subject="錯題本">錯題本 (<span id="wrongCount">${wrongIds.size}</span>)</button>`
       ];
 
       subjectTabsEl.innerHTML = tabsHtml.join("");
-
       subjectTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           subjectTabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1135,10 +1155,7 @@
       statusText.textContent = "正在從 Google 試算表同步題庫...";
       try {
         const sep = API_URL.includes("?") ? "&" : "?";
-        const res = await fetch(`${API_URL}${sep}_t=${Date.now()}`, {
-          method: "GET",
-          redirect: "follow"
-        });
+        const res = await fetch(`${API_URL}${sep}_t=${Date.now()}`, { method: "GET", redirect: "follow" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
         let data;
@@ -1243,21 +1260,23 @@
         pool = pool.slice(0, limitNum);
       }
 
-      filteredQuestions = pool;
-      currentIndex = 0;
-      correctCount = 0;
-      answeredCount = 0;
-      answeredCurrent = false;
+      batchQuestions = pool;
+      batchAnswers = new Map();
       updateStats();
-      renderQuestion();
+      renderBatchQuestions();
     }
 
     function updateStats() {
-      const total = filteredQuestions.length;
-      const current = total === 0 ? 0 : Math.min(currentIndex + 1, total);
-      progressPill.textContent = `本回合進度：${current} / ${total}`;
-      scorePill.textContent = `答對：${correctCount} 題`;
-      const acc = answeredCount === 0 ? 0 : Math.round((correctCount / answeredCount) * 100);
+      const total = batchQuestions.length;
+      let answered = 0;
+      let correct = 0;
+      batchAnswers.forEach(v => {
+        answered++;
+        if (v.isCorrect) correct++;
+      });
+      const acc = answered === 0 ? 0 : Math.round((correct / answered) * 100);
+      progressPill.textContent = `已作答：${answered} / ${total}`;
+      scorePill.textContent = `答對：${correct} 題`;
       accuracyPill.textContent = `正確率：${acc}%`;
     }
 
@@ -1269,93 +1288,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderQuestion() {
-      if (filteredQuestions.length === 0) {
-        quizArea.innerHTML = `
-          <div class="empty-state">
-            <p style="font-size:1.1rem; font-weight:700; color:var(--primary-dark);">
-              ${currentSubject === "錯題本" ? "錯題本目前沒有題目 🎉" : "目前這個條件下沒有題目"}
-            </p>
-            <p>${currentSubject === "錯題本" ? "答錯的題目會自動收錄在這裡，隨時可再練習。" : "請切換其他階段、年級、單元或題型再試試看。"}</p>
-          </div>`;
-        return;
-      }
-
-      if (currentIndex >= filteredQuestions.length) {
-        const acc = answeredCount === 0 ? 0 : Math.round((correctCount / answeredCount) * 100);
-        quizArea.innerHTML = `
-          <div class="empty-state">
-            <p style="font-size:1.4rem; font-weight:700; color:var(--primary-dark);">🎉 本回合練習完成！</p>
-            <p style="font-size:1.1rem;">共作答 ${answeredCount} 題，答對 ${correctCount} 題，正確率 ${acc}%</p>
-            <button class="btn btn-primary" onclick="applyFilters(true)">🔀 抽下一組再刷一次</button>
-          </div>`;
-        return;
-      }
-
-      const q = filteredQuestions[currentIndex];
-      answeredCurrent = false;
-
-      let answerAreaHtml = "";
-      if (q.type === "選擇題") {
-        answerAreaHtml = `
-          <div class="options-grid">
-            ${q.options.map(opt => `
-              <button class="option-btn" data-key="${opt.key}">
-                <span class="option-key">${opt.key}</span>
-                <span>${escapeHtml(opt.text)}</span>
-              </button>
-            `).join("")}
-          </div>`;
-      } else {
-        answerAreaHtml = `
-          <div class="fill-box">
-            <input type="text" id="fillInput" placeholder="請輸入答案後按 Enter 或點送出" autocomplete="off" />
-            <button class="btn btn-primary" id="submitFillBtn">送出答案</button>
-          </div>`;
-      }
-
-      quizArea.innerHTML = `
-        <div class="question-meta">
-          <span class="badge">${escapeHtml(q.stage)}</span>
-          <span class="badge">${escapeHtml(q.subject)}</span>
-          <span class="badge">${escapeHtml(q.grade)}</span>
-          <span class="badge">${escapeHtml(q.unit)}</span>
-          <span class="badge">${escapeHtml(q.type)}</span>
-        </div>
-        <div class="question-text">${escapeHtml(q.question)}</div>
-        ${answerAreaHtml}
-        <div class="feedback" id="feedbackBox">
-          <div class="feedback-title" id="feedbackTitle"></div>
-          <div id="feedbackAnswer"></div>
-          <div class="explanation" id="feedbackExp"></div>
-        </div>
-        <div class="quiz-footer">
-          <span style="font-size:0.85rem; color:var(--muted);">小提示：按 Enter 可送出或前往下一題</span>
-          <button class="btn btn-primary" id="nextBtn" style="display:none;">下一題 ➜</button>
-        </div>
-      `;
-
-      if (q.type === "選擇題") {
-        document.querySelectorAll(".option-btn").forEach(btn => {
-          btn.addEventListener("click", () => checkMcAnswer(q, btn.dataset.key));
-        });
-      } else {
-        const input = document.getElementById("fillInput");
-        const submitBtn = document.getElementById("submitFillBtn");
-        submitBtn.addEventListener("click", () => checkFillAnswer(q, input.value));
-        input.addEventListener("keydown", e => {
-          if (e.key === "Enter") {
-            if (!answeredCurrent) checkFillAnswer(q, input.value);
-            else goNext();
-          }
-        });
-        input.focus();
-      }
-
-      document.getElementById("nextBtn").addEventListener("click", goNext);
-      updateStats();
-    }
-
     function resolveMcCorrectKey(q) {
       const raw = String(q.answer || "").trim();
       const upper = raw.toUpperCase();
@@ -1365,63 +1297,166 @@
       return matchedOpt ? matchedOpt.key : upper;
     }
 
-    function checkMcAnswer(q, selectedKey) {
-      if (answeredCurrent) return;
-      answeredCurrent = true;
-      answeredCount++;
+    function renderBatchQuestions() {
+      if (batchQuestions.length === 0) {
+        quizArea.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:1.15rem; font-weight:700; color:var(--primary-dark);">
+              ${currentSubject === "錯題本" ? "錯題本目前沒有題目 🎉" : "目前這個條件下沒有題目"}
+            </p>
+            <p>${currentSubject === "錯題本" ? "答錯的題目會自動收錄在這裡，隨時可再練習。" : "請切換其他階段、年級、單元或題型再試試看。"}</p>
+          </div>`;
+        return;
+      }
+
+      const cardsHtml = batchQuestions.map((q, idx) => {
+        let answerAreaHtml = "";
+        if (q.type === "選擇題") {
+          answerAreaHtml = `
+            <div class="options-grid">
+              ${q.options.map(opt => `
+                <button class="option-btn" data-qid="${escapeHtml(q.id)}" data-key="${opt.key}">
+                  <span class="option-key">${opt.key}</span>
+                  <span>${escapeHtml(opt.text)}</span>
+                </button>
+              `).join("")}
+            </div>`;
+        } else {
+          answerAreaHtml = `
+            <div class="fill-box">
+              <input type="text" class="fill-input" data-qid="${escapeHtml(q.id)}" placeholder="輸入答案後按送出" autocomplete="off" />
+              <button class="btn btn-primary submit-fill-btn" data-qid="${escapeHtml(q.id)}">送出此題</button>
+            </div>`;
+        }
+
+        return `
+          <article class="question-card" id="card-${escapeHtml(q.id)}">
+            <div class="question-top">
+              <span class="question-num">第 ${idx + 1} 題</span>
+              <div class="question-meta">
+                <span class="badge">${escapeHtml(q.stage)}</span>
+                <span class="badge">${escapeHtml(q.subject)}</span>
+                <span class="badge">${escapeHtml(q.grade)}</span>
+                <span class="badge">${escapeHtml(q.unit)}</span>
+                <span class="badge">${escapeHtml(q.type)}</span>
+              </div>
+            </div>
+            <div class="question-text">${escapeHtml(q.question)}</div>
+            ${answerAreaHtml}
+            <div class="feedback" id="fb-${escapeHtml(q.id)}">
+              <div class="feedback-title" id="fb-title-${escapeHtml(q.id)}"></div>
+              <div id="fb-ans-${escapeHtml(q.id)}"></div>
+              <div class="explanation" id="fb-exp-${escapeHtml(q.id)}"></div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      quizArea.innerHTML = `
+        <div class="question-list">${cardsHtml}</div>
+        <div class="batch-footer">
+          <strong id="batchSummaryText">本組共 ${batchQuestions.length} 題，作答後會即時顯示解析並更新錯題本</strong>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-outline" id="nextBatchSameBtn">再抽一組（同條件）</button>
+            <button class="btn btn-primary" id="nextBatchShuffleBtn">🔀 洗牌換新一批</button>
+          </div>
+        </div>
+      `;
+
+      quizArea.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleMcClick(btn.dataset.qid, btn.dataset.key));
+      });
+
+      quizArea.querySelectorAll(".submit-fill-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleFillSubmit(btn.dataset.qid));
+      });
+
+      quizArea.querySelectorAll(".fill-input").forEach(input => {
+        input.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleFillSubmit(input.dataset.qid);
+          }
+        });
+      });
+
+      document.getElementById("nextBatchSameBtn").addEventListener("click", () => {
+        applyFilters(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("nextBatchShuffleBtn").addEventListener("click", () => {
+        applyFilters(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function handleMcClick(qid, selectedKey) {
+      if (batchAnswers.has(qid)) return;
+      const q = batchQuestions.find(item => item.id === qid);
+      if (!q) return;
 
       const selectedUpper = String(selectedKey || "").trim().toUpperCase();
       const correctKey = resolveMcCorrectKey(q);
       const isCorrect = selectedUpper === correctKey;
 
+      batchAnswers.set(qid, { selected: selectedUpper, isCorrect });
       recordAnsweredQuestion(q);
 
-      document.querySelectorAll(".option-btn").forEach(btn => {
-        btn.disabled = true;
-        const keyUpper = btn.dataset.key.toUpperCase();
-        if (keyUpper === correctKey) btn.classList.add("correct");
-        else if (keyUpper === selectedUpper && !isCorrect) btn.classList.add("wrong");
-      });
+      const card = document.getElementById(`card-${CSS.escape(qid)}`);
+      if (card) {
+        card.classList.add(isCorrect ? "is-correct" : "is-wrong");
+        card.querySelectorAll(".option-btn").forEach(btn => {
+          btn.disabled = true;
+          const k = btn.dataset.key.toUpperCase();
+          if (k === correctKey) btn.classList.add("correct");
+          else if (k === selectedUpper && !isCorrect) btn.classList.add("wrong");
+        });
+      }
 
       const matchedOpt = q.options.find(o => o.key === correctKey);
       const displayAnswer = matchedOpt ? `${matchedOpt.key}（${matchedOpt.text}）` : (q.answer || correctKey);
-      showFeedback(q, isCorrect, displayAnswer);
+      applyCardFeedback(q, isCorrect, displayAnswer);
     }
 
-    function checkFillAnswer(q, userVal) {
-      if (answeredCurrent) return;
-      const cleaned = userVal.trim();
+    function handleFillSubmit(qid) {
+      if (batchAnswers.has(qid)) return;
+      const q = batchQuestions.find(item => item.id === qid);
+      if (!q) return;
+
+      const card = document.getElementById(`card-${CSS.escape(qid)}`);
+      const input = card ? card.querySelector(".fill-input") : null;
+      const btn = card ? card.querySelector(".submit-fill-btn") : null;
+      if (!input) return;
+
+      const cleaned = input.value.trim();
       if (!cleaned) return;
-      answeredCurrent = true;
-      answeredCount++;
 
       const target = String(q.fillAnswer || "").trim();
       const isCorrect = cleaned.toLowerCase() === target.toLowerCase();
 
+      batchAnswers.set(qid, { selected: cleaned, isCorrect });
       recordAnsweredQuestion(q);
 
-      document.getElementById("fillInput").disabled = true;
-      document.getElementById("submitFillBtn").disabled = true;
+      input.disabled = true;
+      if (btn) btn.disabled = true;
+      if (card) card.classList.add(isCorrect ? "is-correct" : "is-wrong");
 
-      showFeedback(q, isCorrect, target);
+      applyCardFeedback(q, isCorrect, target);
     }
 
-    function showFeedback(q, isCorrect, displayAnswer) {
-      const box = document.getElementById("feedbackBox");
-      const title = document.getElementById("feedbackTitle");
-      const ans = document.getElementById("feedbackAnswer");
-      const exp = document.getElementById("feedbackExp");
+    function applyCardFeedback(q, isCorrect, displayAnswer) {
+      const fb = document.getElementById(`fb-${CSS.escape(q.id)}`);
+      const title = document.getElementById(`fb-title-${CSS.escape(q.id)}`);
+      const ans = document.getElementById(`fb-ans-${CSS.escape(q.id)}`);
+      const exp = document.getElementById(`fb-exp-${CSS.escape(q.id)}`);
 
       if (isCorrect) {
-        correctCount++;
         wrongIds.delete(q.id);
-        box.className = "feedback show correct";
-        title.textContent = currentSubject === "錯題本"
-          ? "✅ 答對了！已從錯題本移除"
-          : "✅ 答對了！太棒了！";
+        fb.className = "feedback show correct";
+        title.textContent = currentSubject === "錯題本" ? "✅ 答對了！已從錯題本移除" : "✅ 答對了！";
       } else {
         wrongIds.add(q.id);
-        box.className = "feedback show wrong";
+        fb.className = "feedback show wrong";
         title.textContent = "❌ 答錯了，已自動收入錯題本";
       }
       saveWrongIds();
@@ -1429,43 +1464,29 @@
       ans.textContent = `正確答案：${displayAnswer}`;
       exp.textContent = q.explanation ? `解析：${q.explanation}` : "（此題尚未填寫解析）";
 
-      document.getElementById("nextBtn").style.display = "inline-flex";
       updateStats();
+      const summary = document.getElementById("batchSummaryText");
+      if (summary) {
+        let correct = 0;
+        batchAnswers.forEach(v => { if (v.isCorrect) correct++; });
+        summary.textContent = `本組進度：${batchAnswers.size} / ${batchQuestions.length} 題已作答，答對 ${correct} 題`;
+      }
     }
 
-    function goNext() {
-      currentIndex++;
-      renderQuestion();
-    }
-
-    stageSelect.addEventListener("change", () => {
-      populateGradeOptions(true);
-      applyFilters(false);
-    });
-
-    gradeSelect.addEventListener("change", () => {
-      populateUnitOptions(true);
-      applyFilters(false);
-    });
-
+    stageSelect.addEventListener("change", () => { populateGradeOptions(true); applyFilters(false); });
+    gradeSelect.addEventListener("change", () => { populateUnitOptions(true); applyFilters(false); });
     unitSelect.addEventListener("change", () => applyFilters(false));
     typeSelect.addEventListener("change", () => applyFilters(false));
     limitSelect.addEventListener("change", () => applyFilters(false));
     document.getElementById("startBtn").addEventListener("click", () => applyFilters(false));
     document.getElementById("shuffleBtn").addEventListener("click", () => applyFilters(true));
     document.getElementById("syncBtn").addEventListener("click", loadQuestions);
+    document.getElementById("scrollTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     document.getElementById("clearWrongBtn").addEventListener("click", () => {
       if (confirm("確定要清空所有錯題紀錄嗎？")) {
         wrongIds.clear();
         saveWrongIds();
         if (currentSubject === "錯題本") applyFilters(false);
-      }
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Enter" && answeredCurrent && !loginOverlay.offsetParent) {
-        const nextBtn = document.getElementById("nextBtn");
-        if (nextBtn && nextBtn.style.display !== "none") goNext();
       }
     });
 

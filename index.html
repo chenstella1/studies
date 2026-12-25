@@ -393,7 +393,7 @@
 
     .filters {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
       align-items: end;
     }
@@ -677,10 +677,6 @@
       <p class="login-sub">請登入後開始練習（錯題與成就將自動保存）</p>
       <form id="loginForm">
         <div class="login-field">
-          <label for="loginName">學生姓名</label>
-          <input type="text" id="loginName" placeholder="請輸入姓名" required />
-        </div>
-        <div class="login-field">
           <label for="loginEmail">帳號（Email）</label>
           <input type="email" id="loginEmail" placeholder="example@gmail.com" required />
         </div>
@@ -702,6 +698,7 @@
         <p>同頁一次展開多題（如 20 題）｜免逐題按 Enter・錯題再練・50題解鎖可愛徽章</p>
       </div>
       <div class="header-actions">
+        <button class="btn btn-white" id="practiceWrongBtn">📝 錯題本再練習 (<span id="headerWrongCount">0</span>)</button>
         <button class="btn btn-white" id="syncBtn">🔄 同步雲端題庫</button>
         <button class="btn btn-white" id="clearWrongBtn">🧹 清空錯題本</button>
         <button class="btn btn-white" id="logoutBtn">🚪 登出</button>
@@ -751,12 +748,6 @@
     <section class="panel">
       <div class="filters">
         <div class="field">
-          <label for="stageSelect">階段 (國小國中)</label>
-          <select id="stageSelect">
-            <option value="全部">全部階段</option>
-          </select>
-        </div>
-        <div class="field">
           <label for="gradeSelect">年級 (grade)</label>
           <select id="gradeSelect">
             <option value="全部">全部年級</option>
@@ -769,15 +760,7 @@
           </select>
         </div>
         <div class="field">
-          <label for="typeSelect">題型</label>
-          <select id="typeSelect">
-            <option value="全部">全部題型</option>
-            <option value="選擇題">選擇題</option>
-            <option value="填充題">填充題</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="limitSelect">同頁顯示題數</label>
+          <label for="limitSelect">練習題數</label>
           <select id="limitSelect">
             <option value="10" selected>10 題</option>
             <option value="20">20 題</option>
@@ -881,20 +864,18 @@
 
     const loginOverlay = document.getElementById("loginOverlay");
     const loginForm = document.getElementById("loginForm");
-    const loginName = document.getElementById("loginName");
     const loginEmail = document.getElementById("loginEmail");
     const loginPassword = document.getElementById("loginPassword");
     const loginError = document.getElementById("loginError");
     const logoutBtn = document.getElementById("logoutBtn");
+    const practiceWrongBtn = document.getElementById("practiceWrongBtn");
 
     const studentLabel = document.getElementById("studentLabel");
     const statusText = document.getElementById("statusText");
     const totalBadge = document.getElementById("totalBadge");
     const subjectTabsEl = document.getElementById("subjectTabs");
-    const stageSelect = document.getElementById("stageSelect");
     const gradeSelect = document.getElementById("gradeSelect");
     const unitSelect = document.getElementById("unitSelect");
-    const typeSelect = document.getElementById("typeSelect");
     const limitSelect = document.getElementById("limitSelect");
     const quizArea = document.getElementById("quizArea");
     const progressPill = document.getElementById("progressPill");
@@ -993,7 +974,8 @@
       if (saved) {
         try {
           currentUser = JSON.parse(saved);
-          studentLabel.textContent = currentUser.name;
+          const displayName = currentUser.name || (currentUser.email ? currentUser.email.split("@")[0] : "同學");
+          studentLabel.textContent = displayName;
           loginOverlay.style.display = "none";
           return;
         } catch (e) {}
@@ -1003,12 +985,11 @@
 
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = loginName.value.trim();
       const email = loginEmail.value.trim();
       const pass = loginPassword.value.trim();
 
-      if (!name || !email) {
-        loginError.textContent = "請填寫姓名與 Email";
+      if (!email) {
+        loginError.textContent = "請填寫 Email";
         return;
       }
       if (pass !== LOGIN_PASS) {
@@ -1016,6 +997,7 @@
         return;
       }
 
+      const name = email.split("@")[0];
       currentUser = { name, email };
       localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
       studentLabel.textContent = name;
@@ -1145,10 +1127,11 @@
           subjectTabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           currentSubject = btn.dataset.subject;
-          populateStageOptions(true);
+          populateGradeOptions(true);
           applyFilters(false);
         });
       });
+      updateWrongBadge();
     }
 
     async function loadQuestions() {
@@ -1184,13 +1167,15 @@
 
       totalBadge.textContent = `共 ${allQuestions.length} 題`;
       renderSubjectTabs();
-      populateStageOptions(true);
+      populateGradeOptions(true);
       applyFilters(false);
     }
 
     function updateWrongBadge() {
       const el = document.getElementById("wrongCount");
       if (el) el.textContent = wrongIds.size;
+      const headerEl = document.getElementById("headerWrongCount");
+      if (headerEl) headerEl.textContent = wrongIds.size;
     }
 
     function saveWrongIds() {
@@ -1204,19 +1189,8 @@
       return allQuestions.filter(q => q.subject === currentSubject);
     }
 
-    function populateStageOptions(reset = false) {
-      const pool = getBasePoolBySubject();
-      const stages = [...new Set(pool.map(q => q.stage))];
-      const prev = reset ? "全部" : stageSelect.value;
-      stageSelect.innerHTML = `<option value="全部">全部階段</option>` +
-        stages.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
-      stageSelect.value = stages.includes(prev) ? prev : "全部";
-      populateGradeOptions(reset);
-    }
-
     function populateGradeOptions(reset = false) {
-      let pool = getBasePoolBySubject();
-      if (stageSelect.value !== "全部") pool = pool.filter(q => q.stage === stageSelect.value);
+      const pool = getBasePoolBySubject();
       const grades = [...new Set(pool.map(q => q.grade))];
       const prev = reset ? "全部" : gradeSelect.value;
       gradeSelect.innerHTML = `<option value="全部">全部年級</option>` +
@@ -1227,7 +1201,6 @@
 
     function populateUnitOptions(reset = false) {
       let pool = getBasePoolBySubject();
-      if (stageSelect.value !== "全部") pool = pool.filter(q => q.stage === stageSelect.value);
       if (gradeSelect.value !== "全部") pool = pool.filter(q => q.grade === gradeSelect.value);
       const units = [...new Set(pool.map(q => q.unit))];
       const prev = reset ? "全部" : unitSelect.value;
@@ -1247,10 +1220,8 @@
 
     function applyFilters(shouldShuffle = false) {
       let pool = getBasePoolBySubject();
-      if (stageSelect.value !== "全部") pool = pool.filter(q => q.stage === stageSelect.value);
       if (gradeSelect.value !== "全部") pool = pool.filter(q => q.grade === gradeSelect.value);
       if (unitSelect.value !== "全部") pool = pool.filter(q => q.unit === unitSelect.value);
-      if (typeSelect.value !== "全部") pool = pool.filter(q => q.type === typeSelect.value);
 
       if (shouldShuffle) pool = shuffleArray(pool);
 
@@ -1304,7 +1275,7 @@
             <p style="font-size:1.15rem; font-weight:700; color:var(--primary-dark);">
               ${currentSubject === "錯題本" ? "錯題本目前沒有題目 🎉" : "目前這個條件下沒有題目"}
             </p>
-            <p>${currentSubject === "錯題本" ? "答錯的題目會自動收錄在這裡，隨時可再練習。" : "請切換其他階段、年級、單元或題型再試試看。"}</p>
+            <p>${currentSubject === "錯題本" ? "答錯的題目會自動收錄在這裡，隨時可再練習。" : "請切換其他年級或單元再試試看。"}</p>
           </div>`;
         return;
       }
@@ -1334,11 +1305,9 @@
             <div class="question-top">
               <span class="question-num">第 ${idx + 1} 題</span>
               <div class="question-meta">
-                <span class="badge">${escapeHtml(q.stage)}</span>
                 <span class="badge">${escapeHtml(q.subject)}</span>
                 <span class="badge">${escapeHtml(q.grade)}</span>
                 <span class="badge">${escapeHtml(q.unit)}</span>
-                <span class="badge">${escapeHtml(q.type)}</span>
               </div>
             </div>
             <div class="question-text">${escapeHtml(q.question)}</div>
@@ -1473,10 +1442,18 @@
       }
     }
 
-    stageSelect.addEventListener("change", () => { populateGradeOptions(true); applyFilters(false); });
+    practiceWrongBtn.addEventListener("click", () => {
+      currentSubject = "錯題本";
+      subjectTabsEl.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.subject === "錯題本");
+      });
+      populateGradeOptions(true);
+      applyFilters(false);
+      window.scrollTo({ top: document.querySelector(".tabs").offsetTop - 20, behavior: "smooth" });
+    });
+
     gradeSelect.addEventListener("change", () => { populateUnitOptions(true); applyFilters(false); });
     unitSelect.addEventListener("change", () => applyFilters(false));
-    typeSelect.addEventListener("change", () => applyFilters(false));
     limitSelect.addEventListener("change", () => applyFilters(false));
     document.getElementById("startBtn").addEventListener("click", () => applyFilters(false));
     document.getElementById("shuffleBtn").addEventListener("click", () => applyFilters(true));
@@ -1492,6 +1469,7 @@
 
     initAuth();
     updateDailyUI();
+    updateWrongBadge();
     loadQuestions();
   </script>
 </body>

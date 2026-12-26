@@ -36,7 +36,6 @@
       flex-direction: column;
     }
 
-    /* 登入遮罩層 */
     .login-overlay {
       position: fixed;
       inset: 0;
@@ -90,12 +89,6 @@
       border-radius: 12px;
       font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .login-field input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
     }
 
     .login-error {
@@ -129,23 +122,10 @@
       gap: 12px;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      letter-spacing: 0.5px;
-    }
+    .brand h1 { margin: 0; font-size: 1.55rem; }
+    .brand p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
 
-    .brand p {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      opacity: 0.92;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .btn {
       border: none;
@@ -154,36 +134,15 @@
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
 
-    .btn:active { transform: scale(0.98); }
-
-    .btn-white {
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--primary-dark);
-    }
-    .btn-white:hover { background: #fff; }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--primary-dark);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover {
-      background: var(--primary-soft);
-      border-color: var(--accent);
-    }
+    .btn-white { background: rgba(255, 255, 255, 0.95); color: var(--primary-dark); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--border); }
 
     main {
       max-width: 980px;
@@ -199,7 +158,6 @@
       border-radius: 22px;
       padding: 22px 24px;
       margin-bottom: 18px;
-      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.24);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -207,13 +165,7 @@
       gap: 18px;
     }
 
-    .daily-left {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex: 1;
-      min-width: 280px;
-    }
+    .daily-left { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 280px; }
 
     .daily-circle {
       width: 96px;
@@ -226,42 +178,13 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: inset 0 0 16px rgba(255, 255, 255, 0.2);
     }
 
-    .daily-number {
-      font-size: 2.3rem;
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .daily-unit-label {
-      font-size: 0.76rem;
-      margin-top: 4px;
-      opacity: 0.95;
-      font-weight: 600;
-    }
-
-    .daily-info h2 {
-      margin: 0;
-      font-size: 1.3rem;
-      letter-spacing: 0.3px;
-    }
-
-    .daily-cheer {
-      margin: 6px 0 8px;
-      font-size: 0.95rem;
-      opacity: 0.95;
-      font-weight: 500;
-    }
-
-    .daily-meta {
-      font-size: 0.85rem;
-      opacity: 0.92;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .daily-number { font-size: 2.3rem; font-weight: 800; line-height: 1; }
+    .daily-unit-label { font-size: 0.76rem; margin-top: 4px; font-weight: 600; }
+    .daily-info h2 { margin: 0; font-size: 1.3rem; }
+    .daily-cheer { margin: 6px 0 8px; font-size: 0.95rem; }
+    .daily-meta { font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 12px; }
 
     .milestone-bar-wrap {
       margin-top: 10px;
@@ -272,17 +195,10 @@
       max-width: 360px;
     }
 
-    .milestone-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: #fef08a;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
+    .milestone-bar-fill { height: 100%; width: 0%; background: #fef08a; transition: width 0.35s ease; }
 
     .achievement-box {
       background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 18px;
       padding: 14px 16px;
@@ -291,40 +207,10 @@
       max-width: 380px;
     }
 
-    .achievement-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .badge-shelf {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      min-height: 44px;
-      align-items: center;
-    }
-
-    .badge-item {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--primary-dark);
-      border-radius: 12px;
-      padding: 6px 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    .badge-empty {
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.9);
-    }
+    .achievement-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .badge-shelf { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; align-items: center; }
+    .badge-item { background: rgba(255, 255, 255, 0.92); color: var(--primary-dark); border-radius: 12px; padding: 6px 10px; font-size: 0.84rem; font-weight: 700; }
+    .badge-empty { font-size: 0.82rem; color: rgba(255, 255, 255, 0.9); }
 
     .status-bar {
       background: var(--card);
@@ -341,6 +227,8 @@
       gap: 8px;
     }
 
+    .status-right { display: flex; flex-wrap: wrap; gap: 8px; }
+
     .badge {
       display: inline-block;
       background: var(--primary-light);
@@ -351,60 +239,13 @@
       font-weight: 700;
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .tab-btn { background: #fff; color: var(--text); border: 1.5px solid var(--border); border-radius: 999px; padding: 9px 18px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .tab-btn {
-      background: #fff;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--accent);
-      background: var(--primary-soft);
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.22);
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-
-    .filters {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 20px; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
 
     select, input[type="text"], input[type="email"], input[type="password"] {
       width: 100%;
@@ -412,269 +253,57 @@
       border: 1.5px solid var(--border);
       border-radius: 12px;
       font-size: 0.95rem;
-      color: var(--text);
       background: #fff;
-      outline: none;
-      transition: border-color 0.2s;
     }
 
-    select:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
-    }
+    .stats-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; font-size: 0.9rem; }
+    .stats-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stat-pill { background: var(--primary-soft); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; font-weight: 600; color: var(--primary-dark); }
 
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-    }
+    .question-list { display: flex; flex-direction: column; gap: 18px; }
+    .question-card { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .question-card.is-correct { border-color: #6ee7b7; }
+    .question-card.is-wrong { border-color: #fca5a5; }
+    .question-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .question-num { font-weight: 800; color: var(--primary-dark); }
+    .question-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .question-text { font-size: 1.12rem; line-height: 1.65; font-weight: 600; margin: 0 0 14px; white-space: pre-wrap; }
 
-    .stats-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .option-btn { width: 100%; text-align: left; background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 11px 14px; font-size: 0.98rem; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .option-key { width: 28px; height: 28px; border-radius: 9px; background: var(--primary-light); color: var(--primary-dark); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .option-btn.correct { background: var(--success-bg); border-color: var(--success); color: #065f46; }
+    .option-btn.correct .option-key { background: var(--success); color: #fff; }
+    .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; }
+    .option-btn.wrong .option-key { background: var(--danger); color: #fff; }
 
-    .stat-pill {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 600;
-      color: var(--primary-dark);
-    }
+    .fill-box { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .fill-box input { flex: 1; min-width: 200px; }
 
-    .question-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .question-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .question-card.is-correct {
-      border-color: #6ee7b7;
-    }
-
-    .question-card.is-wrong {
-      border-color: #fca5a5;
-    }
-
-    .question-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .question-num {
-      font-weight: 800;
-      color: var(--primary-dark);
-      font-size: 1rem;
-    }
-
-    .question-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .question-text {
-      font-size: 1.12rem;
-      line-height: 1.65;
-      font-weight: 600;
-      margin: 0 0 14px;
-      white-space: pre-wrap;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: left;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 0.98rem;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.18s;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-    }
-
-    .option-key {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .option-btn.correct {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: #065f46;
-    }
-    .option-btn.correct .option-key {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .option-btn.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: #991b1b;
-    }
-    .option-btn.wrong .option-key {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .fill-box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .fill-box input {
-      flex: 1;
-      min-width: 200px;
-    }
-
-    .feedback {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1.5px solid transparent;
-      display: none;
-    }
-
+    .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid transparent; display: none; }
     .feedback.show { display: block; }
-    .feedback.correct {
-      background: var(--success-bg);
-      border-color: #a7f3d0;
-      color: #065f46;
-    }
-    .feedback.wrong {
-      background: var(--danger-bg);
-      border-color: #fecaca;
-      color: #991b1b;
-    }
+    .feedback.correct { background: var(--success-bg); border-color: #a7f3d0; color: #065f46; }
+    .feedback.wrong { background: var(--danger-bg); border-color: #fecaca; color: #991b1b; }
+    .feedback-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .explanation { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(0, 0, 0, 0.12); color: var(--text); line-height: 1.6; white-space: pre-wrap; font-size: 0.94rem; }
 
-    .feedback-title {
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
+    .batch-footer { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .empty-state { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; padding: 44px 18px; color: var(--muted); }
 
-    .explanation {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(0, 0, 0, 0.12);
-      color: var(--text);
-      line-height: 1.6;
-      white-space: pre-wrap;
-      font-size: 0.94rem;
-    }
-
-    .batch-footer {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-top: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .empty-state {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      text-align: center;
-      padding: 44px 18px;
-      color: var(--muted);
-      box-shadow: var(--shadow);
-    }
-
-    /* 解鎖徽章彈窗 */
-    .reward-toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      background: #fff;
-      border: 2px solid var(--primary);
-      border-radius: 18px;
-      padding: 14px 18px;
-      box-shadow: 0 16px 36px rgba(91, 33, 182, 0.25);
-      display: none;
-      align-items: center;
-      gap: 12px;
-      z-index: 9998;
-      max-width: 340px;
-    }
+    .reward-toast { position: fixed; right: 20px; bottom: 20px; background: #fff; border: 2px solid var(--primary); border-radius: 18px; padding: 14px 18px; display: none; align-items: center; gap: 12px; z-index: 9998; max-width: 340px; }
     .reward-toast.show { display: flex; }
     .reward-emoji { font-size: 2.2rem; }
-    .reward-text strong { display: block; color: var(--primary-dark); font-size: 1rem; }
+    .reward-text strong { display: block; color: var(--primary-dark); }
     .reward-text span { font-size: 0.85rem; color: var(--muted); }
 
-    footer {
-      text-align: center;
-      padding: 18px 16px 26px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    @media (max-width: 640px) {
-      .daily-hero { padding: 18px 16px; }
-      .daily-circle { width: 82px; height: 82px; }
-      .daily-number { font-size: 1.9rem; }
-      .achievement-box { max-width: 100%; width: 100%; }
-      .options-grid { grid-template-columns: 1fr; }
-    }
+    footer { text-align: center; padding: 18px 16px 26px; font-size: 0.85rem; color: var(--muted); }
   </style>
 </head>
 <body>
-
-  <!-- 登入畫面（預設顯示） -->
   <div class="login-overlay" id="loginOverlay">
     <div class="login-card">
       <h2>優華國中小刷題網</h2>
-      <p class="login-sub">請登入後開始練習（錯題與成就將自動保存）</p>
+      <p class="login-sub">請登入後開始練習（錯題、成就與紀錄將自動保存）</p>
       <form id="loginForm">
         <div class="login-field">
           <label for="loginEmail">帳號（Email）</label>
@@ -695,7 +324,7 @@
     <div class="header-inner">
       <div class="brand">
         <h1>優華國中小刷題網</h1>
-        <p>同頁一次展開多題（如 20 題）｜免逐題按 Enter・錯題再練・50題解鎖可愛徽章</p>
+        <p>同頁一次展開多題｜錯題再練・50題解鎖徽章</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-white" id="practiceWrongBtn">📝 錯題本再練習 (<span id="headerWrongCount">0</span>)</button>
@@ -740,7 +369,10 @@
 
     <div class="status-bar">
       <span id="statusText">正在載入雲端題庫...</span>
-      <span class="badge" id="totalBadge">共 0 題</span>
+      <div class="status-right">
+        <span class="badge" id="logSyncBadge">紀錄：待命</span>
+        <span class="badge" id="totalBadge">共 0 題</span>
+      </div>
     </div>
 
     <div class="tabs" id="subjectTabs"></div>
@@ -749,15 +381,11 @@
       <div class="filters">
         <div class="field">
           <label for="gradeSelect">年級 (grade)</label>
-          <select id="gradeSelect">
-            <option value="全部">全部年級</option>
-          </select>
+          <select id="gradeSelect"><option value="全部">全部年級</option></select>
         </div>
         <div class="field">
           <label for="unitSelect">單元 (unit)</label>
-          <select id="unitSelect">
-            <option value="全部">全部單元</option>
-          </select>
+          <select id="unitSelect"><option value="全部">全部單元</option></select>
         </div>
         <div class="field">
           <label for="limitSelect">練習題數</label>
@@ -785,9 +413,7 @@
       <button class="btn btn-outline" id="scrollTopBtn" style="padding:7px 14px; font-size:0.88rem;">⬆️ 回到頂部</button>
     </div>
 
-    <section id="quizArea">
-      <div class="empty-state">正在準備題目...</div>
-    </section>
+    <section id="quizArea"><div class="empty-state">正在準備題目...</div></section>
   </main>
 
   <div class="reward-toast" id="rewardToast">
@@ -798,69 +424,36 @@
     </div>
   </div>
 
-  <footer>
-    優華數位學習｜優華國中小刷題網
-  </footer>
+  <footer>優華數位學習｜優華國中小刷題網</footer>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzGCwZaxGIzVddfr1OnAE-5KXOMLO92SOCIccvA6E1vtO5ouSFI7gzj_JPYNni5mD31/exec";
     const LOGIN_PASS = "4433221";
-    const AUTH_KEY = "youhua_auth_user_v4";
-    const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v4";
-    const DAILY_RECORD_KEY = "youhua_daily_record_v4";
-    const BADGE_POOL_KEY = "youhua_badge_pool_order_v4";
+    const AUTH_KEY = "youhua_auth_user_v5";
+    const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v5";
+    const DAILY_RECORD_KEY = "youhua_daily_record_v5";
+    const BADGE_POOL_KEY = "youhua_badge_pool_order_v5";
+    const PENDING_LOGS_KEY = "youhua_pending_logs_v5";
     const MILESTONE_STEP = 50;
 
     const CUTE_BADGES = [
-      { emoji: "🐶", name: "元氣柯基" },
-      { emoji: "🐱", name: "喵喵學霸" },
-      { emoji: "🐹", name: "倉鼠衝刺王" },
-      { emoji: "🦊", name: "機智小狐狸" },
-      { emoji: "🐼", name: "圓滾滾熊貓" },
-      { emoji: "🐨", name: "專注無尾熊" },
-      { emoji: "🐧", name: "冰原小企鵝" },
-      { emoji: "🐰", name: "跳躍兔兔" },
-      { emoji: "🦔", name: "刺蝟小尖兵" },
-      { emoji: "🦦", name: "河獺小博士" },
-      { emoji: "🦄", name: "夢幻獨角獸" },
-      { emoji: "🐥", name: "破殼小雞" }
-    ];
-
-    const FALLBACK_QUESTIONS = [
-      {
-        "國小國中": "國中",
-        subject: "國文",
-        grade: "七上",
-        unit: "第一課 雅量",
-        question: "〈雅量〉一文中，作者認為人與人之間容易產生誤會與摩擦，主要是因為缺乏什麼？",
-        optA: "幽默感",
-        optB: "雅量與包容",
-        optC: "金錢",
-        optD: "競爭心",
-        answer: "B",
-        explanation: "〈雅量〉主旨強調人與人相處需要尊重彼此差異，具備包容的雅量，才能減少衝突。"
-      },
-      {
-        "國小國中": "國中",
-        subject: "社會",
-        grade: "七上",
-        unit: "台灣的位置",
-        question: "台灣本島大約位於北緯 22 度到 25 度之間，請問通過台灣中南部的特殊緯線是？",
-        optA: "赤道",
-        optB: "北回歸線",
-        optC: "南回歸線",
-        optD: "本初經線",
-        answer: "B",
-        explanation: "北回歸線（北緯 23.5 度）通過台灣的嘉義與花蓮等地，是熱帶與副熱帶的分界線。"
-      }
+      { emoji: "🐶", name: "元氣柯基" }, { emoji: "🐱", name: "喵喵學霸" },
+      { emoji: "🐹", name: "倉鼠衝刺王" }, { emoji: "🦊", name: "機智小狐狸" },
+      { emoji: "🐼", name: "圓滾滾熊貓" }, { emoji: "🐨", name: "專注無尾熊" },
+      { emoji: "🐧", name: "冰原小企鵝" }, { emoji: "🐰", name: "跳躍兔兔" },
+      { emoji: "🦔", name: "刺蝟小尖兵" }, { emoji: "🦦", name: "河獺小博士" },
+      { emoji: "🦄", name: "夢幻獨角獸" }, { emoji: "🐥", name: "破殼小雞" }
     ];
 
     let currentUser = null;
+    let loginTimestamp = "";
     let allQuestions = [];
     let batchQuestions = [];
-    let batchAnswers = new Map(); // q.id -> { selected, isCorrect }
+    let batchAnswers = new Map();
     let currentSubject = "全部";
     let wrongIds = new Set(JSON.parse(localStorage.getItem(WRONG_STORAGE_KEY) || "[]"));
+    let pendingLogs = JSON.parse(localStorage.getItem(PENDING_LOGS_KEY) || "[]");
+    let isFlushingLogs = false;
 
     const loginOverlay = document.getElementById("loginOverlay");
     const loginForm = document.getElementById("loginForm");
@@ -869,9 +462,9 @@
     const loginError = document.getElementById("loginError");
     const logoutBtn = document.getElementById("logoutBtn");
     const practiceWrongBtn = document.getElementById("practiceWrongBtn");
-
     const studentLabel = document.getElementById("studentLabel");
     const statusText = document.getElementById("statusText");
+    const logSyncBadge = document.getElementById("logSyncBadge");
     const totalBadge = document.getElementById("totalBadge");
     const subjectTabsEl = document.getElementById("subjectTabs");
     const gradeSelect = document.getElementById("gradeSelect");
@@ -881,7 +474,6 @@
     const progressPill = document.getElementById("progressPill");
     const scorePill = document.getElementById("scorePill");
     const accuracyPill = document.getElementById("accuracyPill");
-
     const todayUniqueCountEl = document.getElementById("todayUniqueCount");
     const todayDurationTextEl = document.getElementById("todayDurationText");
     const nextMilestoneTextEl = document.getElementById("nextMilestoneText");
@@ -889,30 +481,18 @@
     const badgeCountTextEl = document.getElementById("badgeCountText");
     const badgeShelfEl = document.getElementById("badgeShelf");
     const dailyCheerEl = document.getElementById("dailyCheer");
-
     const rewardToast = document.getElementById("rewardToast");
-    const rewardEmoji = document.getElementById("rewardEmoji");
-    const rewardTitle = document.getElementById("rewardTitle");
-    const rewardDesc = document.getElementById("rewardDesc");
 
     function getTodayKey() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function loadDailyRecord() {
       const today = getTodayKey();
       const raw = JSON.parse(localStorage.getItem(DAILY_RECORD_KEY) || "null");
       if (raw && raw.date === today) {
-        return {
-          date: today,
-          uniqueIds: Array.isArray(raw.uniqueIds) ? raw.uniqueIds : [],
-          earnedBadges: Array.isArray(raw.earnedBadges) ? raw.earnedBadges : [],
-          seconds: Number(raw.seconds || 0)
-        };
+        return { date: today, uniqueIds: raw.uniqueIds || [], earnedBadges: raw.earnedBadges || [], seconds: Number(raw.seconds || 0) };
       }
       const fresh = { date: today, uniqueIds: [], earnedBadges: [], seconds: 0 };
       localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(fresh));
@@ -920,53 +500,30 @@
     }
 
     let dailyRecord = loadDailyRecord();
+    function saveDailyRecord() { localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(dailyRecord)); }
 
-    function saveDailyRecord() {
-      localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(dailyRecord));
+    function savePendingLogs() {
+      if (pendingLogs.length > 500) pendingLogs = pendingLogs.slice(-500);
+      localStorage.setItem(PENDING_LOGS_KEY, JSON.stringify(pendingLogs));
+      updateLogSyncBadge();
     }
 
-    function getNextBadgeFromPool() {
-      const usedNames = new Set(dailyRecord.earnedBadges.map(b => b.name));
-      let pool = JSON.parse(localStorage.getItem(BADGE_POOL_KEY) || "null");
-      if (!Array.isArray(pool) || pool.length === 0) {
-        pool = shuffleArray(CUTE_BADGES);
-      }
-      let chosen = pool.find(b => !usedNames.has(b.name));
-      if (!chosen) {
-        pool = shuffleArray(CUTE_BADGES);
-        chosen = pool[0];
-      }
-      const remaining = pool.filter(b => b.name !== chosen.name);
-      localStorage.setItem(BADGE_POOL_KEY, JSON.stringify(remaining));
-      return chosen;
+    function updateLogSyncBadge(text) {
+      if (text) { logSyncBadge.textContent = text; return; }
+      logSyncBadge.textContent = pendingLogs.length > 0 ? `紀錄：待補傳 ${pendingLogs.length} 筆` : "紀錄：已同步";
     }
 
-    function showRewardToast(badge, milestoneCount) {
-      rewardEmoji.textContent = badge.emoji;
-      rewardTitle.textContent = `解鎖新徽章：${badge.name}！`;
-      rewardDesc.textContent = `今日不重複累計達 ${milestoneCount} 題`;
-      rewardToast.classList.add("show");
-      clearTimeout(showRewardToast._timer);
-      showRewardToast._timer = setTimeout(() => {
-        rewardToast.classList.remove("show");
-      }, 4200);
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
 
-    function checkAndGrantBadges() {
-      const uniqueCount = dailyRecord.uniqueIds.length;
-      const targetBadgeCount = Math.floor(uniqueCount / MILESTONE_STEP);
-      let granted = false;
-
-      while (dailyRecord.earnedBadges.length < targetBadgeCount) {
-        const badge = getNextBadgeFromPool();
-        const milestone = (dailyRecord.earnedBadges.length + 1) * MILESTONE_STEP;
-        const record = { emoji: badge.emoji, name: badge.name, milestone };
-        dailyRecord.earnedBadges.push(record);
-        granted = true;
-        showRewardToast(record, milestone);
-      }
-
-      if (granted) saveDailyRecord();
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function initAuth() {
@@ -974,11 +531,11 @@
       if (saved) {
         try {
           currentUser = JSON.parse(saved);
-          const displayName = currentUser.name || (currentUser.email ? currentUser.email.split("@")[0] : "同學");
-          studentLabel.textContent = displayName;
+          studentLabel.textContent = currentUser.name || currentUser.email.split("@")[0];
+          loginTimestamp = currentUser.loginAt || new Date().toISOString();
           loginOverlay.style.display = "none";
           return;
-        } catch (e) {}
+        } catch (_) {}
       }
       loginOverlay.style.display = "flex";
     }
@@ -987,146 +544,182 @@
       e.preventDefault();
       const email = loginEmail.value.trim();
       const pass = loginPassword.value.trim();
-
-      if (!email) {
-        loginError.textContent = "請填寫 Email";
-        return;
-      }
-      if (pass !== LOGIN_PASS) {
-        loginError.textContent = "密碼錯誤，請洽老師 @hni0422f";
-        return;
-      }
-
+      if (!email) { loginError.textContent = "請填寫 Email"; return; }
+      if (pass !== LOGIN_PASS) { loginError.textContent = "密碼錯誤，請洽老師 @hni0422f"; return; }
       const name = email.split("@")[0];
-      currentUser = { name, email };
+      loginTimestamp = new Date().toISOString();
+      currentUser = { name, email, loginAt: loginTimestamp };
       localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
       studentLabel.textContent = name;
       loginError.textContent = "";
       loginOverlay.style.display = "none";
+      enqueueLogRecord({ mode: "login", extra: { event: "login" } });
+      flushPendingLogs();
     });
 
     logoutBtn.addEventListener("click", () => {
-      if (confirm("確定要登出嗎？")) {
-        localStorage.removeItem(AUTH_KEY);
-        currentUser = null;
-        studentLabel.textContent = "尚未登入";
-        loginPassword.value = "";
-        loginOverlay.style.display = "flex";
-      }
+      if (!confirm("確定要登出嗎？")) return;
+      enqueueLogRecord({ mode: "logout", extra: { event: "logout" } });
+      flushPendingLogs(true);
+      localStorage.removeItem(AUTH_KEY);
+      currentUser = null;
+      studentLabel.textContent = "尚未登入";
+      loginPassword.value = "";
+      loginOverlay.style.display = "flex";
     });
 
-    function formatDuration(totalSec) {
-      const sec = Math.max(0, Math.floor(totalSec));
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
-      if (h > 0) return `${h} 小時 ${m} 分 ${s} 秒`;
-      return `${m} 分 ${s} 秒`;
+    function enqueueLogRecord(rec) {
+      const email = currentUser?.email || "";
+      const name = currentUser?.name || (email ? email.split("@")[0] : "");
+      pendingLogs.push({
+        timestamp: new Date().toISOString(),
+        email, name, loginAt: loginTimestamp,
+        mode: rec.mode || "answer",
+        questionId: rec.questionId || "",
+        subject: rec.subject || "",
+        grade: rec.grade || "",
+        unit: rec.unit || "",
+        selected: rec.selected ?? "",
+        isCorrect: rec.isCorrect === "" || rec.isCorrect === undefined ? "" : Boolean(rec.isCorrect),
+        wrongCount: wrongIds.size,
+        todayUniqueCount: dailyRecord.uniqueIds.length,
+        durationSeconds: dailyRecord.seconds,
+        extra: rec.extra || {}
+      });
+      savePendingLogs();
+    }
+
+    async function flushPendingLogs(useBeacon = false) {
+      if (!pendingLogs.length) { updateLogSyncBadge(); return; }
+      if (useBeacon && navigator.sendBeacon) {
+        try {
+          const blob = new Blob([JSON.stringify({ mode: "batch_logs", records: pendingLogs })], { type: "text/plain;charset=utf-8" });
+          if (navigator.sendBeacon(API_URL, blob)) { pendingLogs = []; savePendingLogs(); return; }
+        } catch (_) {}
+      }
+      if (isFlushingLogs) return;
+      isFlushingLogs = true;
+      updateLogSyncBadge("紀錄：同步中...");
+      const batchToSend = pendingLogs.slice(0, 50);
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ mode: "batch_logs", records: batchToSend }),
+          redirect: "follow"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = JSON.parse(await res.text());
+        if (data && data.ok === false) throw new Error(data.error || "寫入失敗");
+        pendingLogs = pendingLogs.slice(batchToSend.length);
+        savePendingLogs();
+      } catch (_) {
+        updateLogSyncBadge(`紀錄：待補傳 ${pendingLogs.length} 筆`);
+      } finally {
+        isFlushingLogs = false;
+      }
+    }
+
+    window.addEventListener("beforeunload", () => { if (pendingLogs.length) flushPendingLogs(true); });
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      return h > 0 ? `${h} 小時 ${m} 分 ${s % 60} 秒` : `${m} 分 ${s % 60} 秒`;
     }
 
     function updateDailyUI() {
-      const uniqueCount = dailyRecord.uniqueIds.length;
-      const remainder = uniqueCount % MILESTONE_STEP;
-      const needed = remainder === 0 && uniqueCount > 0 ? MILESTONE_STEP : MILESTONE_STEP - remainder;
-      const progressPct = remainder === 0 && uniqueCount > 0 ? 100 : (remainder / MILESTONE_STEP) * 100;
-
-      todayUniqueCountEl.textContent = uniqueCount;
+      const count = dailyRecord.uniqueIds.length;
+      const rem = count % MILESTONE_STEP;
+      const needed = rem === 0 && count > 0 ? MILESTONE_STEP : MILESTONE_STEP - rem;
+      todayUniqueCountEl.textContent = count;
       todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
       nextMilestoneTextEl.textContent = `${needed} 題`;
-      milestoneBarFillEl.style.width = `${progressPct}%`;
-
+      milestoneBarFillEl.style.width = `${rem === 0 && count > 0 ? 100 : (rem / MILESTONE_STEP) * 100}%`;
       badgeCountTextEl.textContent = `${dailyRecord.earnedBadges.length} 枚`;
-      if (dailyRecord.earnedBadges.length === 0) {
-        badgeShelfEl.innerHTML = `<span class="badge-empty">尚未解鎖徽章，加油刷滿 50 題！</span>`;
-      } else {
-        badgeShelfEl.innerHTML = dailyRecord.earnedBadges
-          .map(b => `<span class="badge-item" title="${b.milestone} 題解鎖">${b.emoji} ${escapeHtml(b.name)}</span>`)
-          .join("");
-      }
-
-      if (dailyRecord.earnedBadges.length > 0) {
-        dailyCheerEl.textContent = `太強了！今天已解鎖 ${dailyRecord.earnedBadges.length} 枚徽章，再 ${needed} 題解鎖下一枚！`;
-      } else {
-        dailyCheerEl.textContent = `今天不限科目刷滿 50 題（重複不算），再 ${needed} 題解鎖第一枚徽章！`;
-      }
+      badgeShelfEl.innerHTML = dailyRecord.earnedBadges.length
+        ? dailyRecord.earnedBadges.map(b => `<span class="badge-item">${b.emoji} ${escapeHtml(b.name)}</span>`).join("")
+        : `<span class="badge-empty">尚未解鎖徽章，加油刷滿 50 題！</span>`;
+      dailyCheerEl.textContent = dailyRecord.earnedBadges.length
+        ? `太強了！今天已解鎖 ${dailyRecord.earnedBadges.length} 枚徽章，再 ${needed} 題解鎖下一枚！`
+        : `今天不限科目刷滿 50 題（重複不算），再 ${needed} 題解鎖第一枚徽章！`;
     }
 
-    function recordAnsweredQuestion(q) {
-      const today = getTodayKey();
-      if (dailyRecord.date !== today) dailyRecord = loadDailyRecord();
-      if (!dailyRecord.uniqueIds.includes(q.id)) {
-        dailyRecord.uniqueIds.push(q.id);
-        checkAndGrantBadges();
+    function checkAndGrantBadges() {
+      const target = Math.floor(dailyRecord.uniqueIds.length / MILESTONE_STEP);
+      while (dailyRecord.earnedBadges.length < target) {
+        const used = new Set(dailyRecord.earnedBadges.map(b => b.name));
+        let pool = JSON.parse(localStorage.getItem(BADGE_POOL_KEY) || "null");
+        if (!Array.isArray(pool) || !pool.length) pool = shuffleArray(CUTE_BADGES);
+        const chosen = pool.find(b => !used.has(b.name)) || shuffleArray(CUTE_BADGES)[0];
+        localStorage.setItem(BADGE_POOL_KEY, JSON.stringify(pool.filter(b => b.name !== chosen.name)));
+        const milestone = (dailyRecord.earnedBadges.length + 1) * MILESTONE_STEP;
+        const rec = { emoji: chosen.emoji, name: chosen.name, milestone };
+        dailyRecord.earnedBadges.push(rec);
+        document.getElementById("rewardEmoji").textContent = rec.emoji;
+        document.getElementById("rewardTitle").textContent = `解鎖新徽章：${rec.name}！`;
+        document.getElementById("rewardDesc").textContent = `今日不重複累計達 ${milestone} 題`;
+        rewardToast.classList.add("show");
+        setTimeout(() => rewardToast.classList.remove("show"), 4200);
       }
       saveDailyRecord();
-      updateDailyUI();
     }
 
     setInterval(() => {
       if (!document.hidden && currentUser) {
-        const today = getTodayKey();
-        if (dailyRecord.date !== today) dailyRecord = loadDailyRecord();
+        if (dailyRecord.date !== getTodayKey()) dailyRecord = loadDailyRecord();
         dailyRecord.seconds += 1;
         todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
         if (dailyRecord.seconds % 5 === 0) saveDailyRecord();
+        if (dailyRecord.seconds % 60 === 0 && pendingLogs.length) flushPendingLogs();
       }
     }, 1000);
 
     function normalizeQuestion(raw, idx) {
-      const optA = String(raw.optA ?? "").trim();
-      const optB = String(raw.optB ?? "").trim();
-      const optC = String(raw.optC ?? "").trim();
-      const optD = String(raw.optD ?? "").trim();
       const options = [
-        { key: "A", text: optA },
-        { key: "B", text: optB },
-        { key: "C", text: optC },
-        { key: "D", text: optD }
+        { key: "A", text: String(raw.optA ?? "").trim() },
+        { key: "B", text: String(raw.optB ?? "").trim() },
+        { key: "C", text: String(raw.optC ?? "").trim() },
+        { key: "D", text: String(raw.optD ?? "").trim() }
       ].filter(o => o.text !== "");
-
       const stage = String(raw["國小國中"] ?? raw.stage ?? "").trim() || "未分類階段";
-      const subject = String(raw.subject ?? "").trim() || "未分類";
-      const grade = String(raw.grade ?? "").trim() || "未分年級";
-      const unit = String(raw.unit ?? "").trim() || "未分單元";
-      const question = String(raw.question ?? "").trim();
-      const answer = String(raw.answer ?? "").trim();
-      const explanation = String(raw.explanation ?? "").trim();
-
+      const subject = String(raw.subject ?? raw["科目"] ?? "").trim() || "未分類";
+      const grade = String(raw.grade ?? raw["年級"] ?? "").trim() || "未分年級";
+      const unit = String(raw.unit ?? raw["單元"] ?? "").trim() || "未分單元";
+      const question = String(raw.question ?? raw["題目"] ?? "").trim();
+      const answer = String(raw.answer ?? raw["正確答案"] ?? raw.Answer ?? "").trim();
+      const explanation = String(raw.explanation ?? raw["解析"] ?? "").trim();
       const type = options.length > 0 ? "選擇題" : "填充題";
-      const stableId = String(raw.id || `${stage}|${subject}|${grade}|${unit}|${question}`).trim();
+      const id = String(raw.id || `${stage}|${subject}|${grade}|${unit}|${question}`).trim() || `q-${idx + 1}`;
+      return { id, stage, subject, grade, unit, question, options, fillAnswer: answer, answer, explanation, type };
+    }
 
-      return {
-        id: stableId || `q-${idx + 1}`,
-        stage, subject, grade, unit, question,
-        options, fillAnswer: answer, answer, explanation, type
-      };
+    function updateWrongBadge() {
+      const el = document.getElementById("wrongCount");
+      if (el) el.textContent = wrongIds.size;
+      document.getElementById("headerWrongCount").textContent = wrongIds.size;
+    }
+
+    function saveWrongIds() {
+      localStorage.setItem(WRONG_STORAGE_KEY, JSON.stringify(Array.from(wrongIds)));
+      updateWrongBadge();
     }
 
     function renderSubjectTabs() {
-      const subjectCounts = new Map();
-      allQuestions.forEach(q => {
-        const sub = q.subject.trim();
-        if (!sub) return;
-        subjectCounts.set(sub, (subjectCounts.get(sub) || 0) + 1);
-      });
-
-      const availableSubjects = Array.from(subjectCounts.keys());
-      if (currentSubject !== "全部" && currentSubject !== "錯題本" && !availableSubjects.includes(currentSubject)) {
-        currentSubject = "全部";
-      }
-
-      const tabsHtml = [
+      const counts = new Map();
+      allQuestions.forEach(q => counts.set(q.subject, (counts.get(q.subject) || 0) + 1));
+      const subjects = Array.from(counts.keys());
+      if (currentSubject !== "全部" && currentSubject !== "錯題本" && !subjects.includes(currentSubject)) currentSubject = "全部";
+      subjectTabsEl.innerHTML = [
         `<button class="tab-btn ${currentSubject === "全部" ? "active" : ""}" data-subject="全部">全部科目</button>`,
-        ...availableSubjects.map(sub => `<button class="tab-btn ${currentSubject === sub ? "active" : ""}" data-subject="${escapeHtml(sub)}">${escapeHtml(sub)} (${subjectCounts.get(sub)})</button>`),
+        ...subjects.map(s => `<button class="tab-btn ${currentSubject === s ? "active" : ""}" data-subject="${escapeHtml(s)}">${escapeHtml(s)} (${counts.get(s)})</button>`),
         `<button class="tab-btn ${currentSubject === "錯題本" ? "active" : ""}" data-subject="錯題本">錯題本 (<span id="wrongCount">${wrongIds.size}</span>)</button>`
-      ];
-
-      subjectTabsEl.innerHTML = tabsHtml.join("");
+      ].join("");
       subjectTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          subjectTabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
           currentSubject = btn.dataset.subject;
+          renderSubjectTabs();
           populateGradeOptions(true);
           applyFilters(false);
         });
@@ -1140,97 +733,50 @@
         const sep = API_URL.includes("?") ? "&" : "?";
         const res = await fetch(`${API_URL}${sep}_t=${Date.now()}`, { method: "GET", redirect: "follow" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        let data;
-        try {
-          data = JSON.parse(text);
-        } catch (parseErr) {
-          throw new Error("回傳內容不是 JSON（請確認 Apps Script 權限設為「所有人」）");
-        }
-
-        const items = Array.isArray(data)
-          ? data
-          : (Array.isArray(data.items) ? data.items : (Array.isArray(data.data) ? data.data : []));
-
-        if (items.length > 0) {
-          allQuestions = items.map(normalizeQuestion).filter(q => q.question !== "");
-          statusText.textContent = `✅ 已同步雲端題庫（更新時間：${new Date().toLocaleTimeString("zh-TW")}）`;
-        } else {
-          allQuestions = FALLBACK_QUESTIONS.map(normalizeQuestion);
-          statusText.textContent = "⚠️ 雲端試算表目前無題目，暫時顯示範例題。";
-        }
+        const data = JSON.parse(await res.text());
+        const items = Array.isArray(data) ? data : (data.items || data.data || []);
+        allQuestions = items.map(normalizeQuestion).filter(q => q.question !== "");
+        statusText.textContent = `✅ 已同步雲端題庫（${new Date().toLocaleTimeString("zh-TW")}）`;
       } catch (err) {
-        console.error("雲端讀取失敗：", err);
-        allQuestions = FALLBACK_QUESTIONS.map(normalizeQuestion);
-        statusText.textContent = `⚠️ 雲端讀取失敗（${err.message}），暫時顯示內建範例題。`;
+        allQuestions = [];
+        statusText.textContent = `⚠️ 雲端讀取失敗：${err.message}`;
       }
-
       totalBadge.textContent = `共 ${allQuestions.length} 題`;
       renderSubjectTabs();
       populateGradeOptions(true);
       applyFilters(false);
+      flushPendingLogs();
     }
 
-    function updateWrongBadge() {
-      const el = document.getElementById("wrongCount");
-      if (el) el.textContent = wrongIds.size;
-      const headerEl = document.getElementById("headerWrongCount");
-      if (headerEl) headerEl.textContent = wrongIds.size;
-    }
-
-    function saveWrongIds() {
-      localStorage.setItem(WRONG_STORAGE_KEY, JSON.stringify(Array.from(wrongIds)));
-      updateWrongBadge();
-    }
-
-    function getBasePoolBySubject() {
+    function getBasePool() {
       if (currentSubject === "全部") return allQuestions;
       if (currentSubject === "錯題本") return allQuestions.filter(q => wrongIds.has(q.id));
       return allQuestions.filter(q => q.subject === currentSubject);
     }
 
     function populateGradeOptions(reset = false) {
-      const pool = getBasePoolBySubject();
-      const grades = [...new Set(pool.map(q => q.grade))];
+      const grades = [...new Set(getBasePool().map(q => q.grade))];
       const prev = reset ? "全部" : gradeSelect.value;
-      gradeSelect.innerHTML = `<option value="全部">全部年級</option>` +
-        grades.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+      gradeSelect.innerHTML = `<option value="全部">全部年級</option>` + grades.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
       gradeSelect.value = grades.includes(prev) ? prev : "全部";
       populateUnitOptions(reset);
     }
 
     function populateUnitOptions(reset = false) {
-      let pool = getBasePoolBySubject();
+      let pool = getBasePool();
       if (gradeSelect.value !== "全部") pool = pool.filter(q => q.grade === gradeSelect.value);
       const units = [...new Set(pool.map(q => q.unit))];
       const prev = reset ? "全部" : unitSelect.value;
-      unitSelect.innerHTML = `<option value="全部">全部單元</option>` +
-        units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
+      unitSelect.innerHTML = `<option value="全部">全部單元</option>` + units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
       unitSelect.value = units.includes(prev) ? prev : "全部";
     }
 
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
     function applyFilters(shouldShuffle = false) {
-      let pool = getBasePoolBySubject();
+      let pool = getBasePool();
       if (gradeSelect.value !== "全部") pool = pool.filter(q => q.grade === gradeSelect.value);
       if (unitSelect.value !== "全部") pool = pool.filter(q => q.unit === unitSelect.value);
-
       if (shouldShuffle) pool = shuffleArray(pool);
-
-      const limitVal = limitSelect.value;
-      if (limitVal !== "ALL") {
-        const limitNum = Math.max(1, Number(limitVal) || 10);
-        pool = pool.slice(0, limitNum);
-      }
-
+      if (limitSelect.value !== "ALL") pool = pool.slice(0, Math.max(1, Number(limitSelect.value) || 10));
       batchQuestions = pool;
       batchAnswers = new Map();
       updateStats();
@@ -1238,220 +784,138 @@
     }
 
     function updateStats() {
-      const total = batchQuestions.length;
-      let answered = 0;
       let correct = 0;
-      batchAnswers.forEach(v => {
-        answered++;
-        if (v.isCorrect) correct++;
-      });
-      const acc = answered === 0 ? 0 : Math.round((correct / answered) * 100);
-      progressPill.textContent = `已作答：${answered} / ${total}`;
+      batchAnswers.forEach(v => { if (v.isCorrect) correct++; });
+      const answered = batchAnswers.size;
+      progressPill.textContent = `已作答：${answered} / ${batchQuestions.length}`;
       scorePill.textContent = `答對：${correct} 題`;
-      accuracyPill.textContent = `正確率：${acc}%`;
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      accuracyPill.textContent = `正確率：${answered ? Math.round((correct / answered) * 100) : 0}%`;
     }
 
     function resolveMcCorrectKey(q) {
       const raw = String(q.answer || "").trim();
-      const upper = raw.toUpperCase();
-      const match = upper.match(/^\(?([ABCD])\)?[\s.、:：)]*$/);
-      if (match) return match[1];
-      const matchedOpt = q.options.find(o => o.text.trim() === raw);
-      return matchedOpt ? matchedOpt.key : upper;
+      const m = raw.toUpperCase().match(/^\(?([ABCD])\)?[\s.、:：)]*$/);
+      if (m) return m[1];
+      const opt = q.options.find(o => o.text.trim() === raw);
+      return opt ? opt.key : raw.toUpperCase();
     }
 
     function renderBatchQuestions() {
-      if (batchQuestions.length === 0) {
-        quizArea.innerHTML = `
-          <div class="empty-state">
-            <p style="font-size:1.15rem; font-weight:700; color:var(--primary-dark);">
-              ${currentSubject === "錯題本" ? "錯題本目前沒有題目 🎉" : "目前這個條件下沒有題目"}
-            </p>
-            <p>${currentSubject === "錯題本" ? "答錯的題目會自動收錄在這裡，隨時可再練習。" : "請切換其他年級或單元再試試看。"}</p>
-          </div>`;
+      if (!batchQuestions.length) {
+        quizArea.innerHTML = `<div class="empty-state"><p style="font-weight:700;color:var(--primary-dark);">${currentSubject === "錯題本" ? "錯題本目前沒有題目 🎉" : "目前這個條件下沒有題目"}</p></div>`;
         return;
       }
 
-      const cardsHtml = batchQuestions.map((q, idx) => {
-        let answerAreaHtml = "";
-        if (q.type === "選擇題") {
-          answerAreaHtml = `
-            <div class="options-grid">
-              ${q.options.map(opt => `
-                <button class="option-btn" data-qid="${escapeHtml(q.id)}" data-key="${opt.key}">
-                  <span class="option-key">${opt.key}</span>
-                  <span>${escapeHtml(opt.text)}</span>
-                </button>
-              `).join("")}
-            </div>`;
-        } else {
-          answerAreaHtml = `
-            <div class="fill-box">
-              <input type="text" class="fill-input" data-qid="${escapeHtml(q.id)}" placeholder="輸入答案後按送出" autocomplete="off" />
-              <button class="btn btn-primary submit-fill-btn" data-qid="${escapeHtml(q.id)}">送出此題</button>
-            </div>`;
-        }
-
-        return `
-          <article class="question-card" id="card-${escapeHtml(q.id)}">
-            <div class="question-top">
-              <span class="question-num">第 ${idx + 1} 題</span>
-              <div class="question-meta">
-                <span class="badge">${escapeHtml(q.subject)}</span>
-                <span class="badge">${escapeHtml(q.grade)}</span>
-                <span class="badge">${escapeHtml(q.unit)}</span>
-              </div>
-            </div>
-            <div class="question-text">${escapeHtml(q.question)}</div>
-            ${answerAreaHtml}
-            <div class="feedback" id="fb-${escapeHtml(q.id)}">
-              <div class="feedback-title" id="fb-title-${escapeHtml(q.id)}"></div>
-              <div id="fb-ans-${escapeHtml(q.id)}"></div>
-              <div class="explanation" id="fb-exp-${escapeHtml(q.id)}"></div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
       quizArea.innerHTML = `
-        <div class="question-list">${cardsHtml}</div>
+        <div class="question-list">
+          ${batchQuestions.map((q, idx) => `
+            <article class="question-card" id="card-${idx}">
+              <div class="question-top">
+                <span class="question-num">第 ${idx + 1} 題</span>
+                <div class="question-meta">
+                  <span class="badge">${escapeHtml(q.subject)}</span>
+                  <span class="badge">${escapeHtml(q.grade)}</span>
+                  <span class="badge">${escapeHtml(q.unit)}</span>
+                </div>
+              </div>
+              <div class="question-text">${escapeHtml(q.question)}</div>
+              ${q.type === "選擇題"
+                ? `<div class="options-grid">${q.options.map(o => `<button class="option-btn" data-idx="${idx}" data-key="${o.key}"><span class="option-key">${o.key}</span><span>${escapeHtml(o.text)}</span></button>`).join("")}</div>`
+                : `<div class="fill-box"><input type="text" class="fill-input" data-idx="${idx}" placeholder="輸入答案後按送出" /><button class="btn btn-primary submit-fill-btn" data-idx="${idx}">送出此題</button></div>`}
+              <div class="feedback" id="fb-${idx}">
+                <div class="feedback-title" id="fb-title-${idx}"></div>
+                <div id="fb-ans-${idx}"></div>
+                <div class="explanation" id="fb-exp-${idx}"></div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
         <div class="batch-footer">
-          <strong id="batchSummaryText">本組共 ${batchQuestions.length} 題，作答後會即時顯示解析並更新錯題本</strong>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <strong id="batchSummaryText">本組共 ${batchQuestions.length} 題，作答後會即時顯示解析</strong>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-outline" id="nextBatchSameBtn">再抽一組（同條件）</button>
             <button class="btn btn-primary" id="nextBatchShuffleBtn">🔀 洗牌換新一批</button>
           </div>
         </div>
       `;
 
-      quizArea.querySelectorAll(".option-btn").forEach(btn => {
-        btn.addEventListener("click", () => handleMcClick(btn.dataset.qid, btn.dataset.key));
-      });
-
-      quizArea.querySelectorAll(".submit-fill-btn").forEach(btn => {
-        btn.addEventListener("click", () => handleFillSubmit(btn.dataset.qid));
-      });
-
-      quizArea.querySelectorAll(".fill-input").forEach(input => {
-        input.addEventListener("keydown", e => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            handleFillSubmit(input.dataset.qid);
-          }
-        });
-      });
-
-      document.getElementById("nextBatchSameBtn").addEventListener("click", () => {
-        applyFilters(false);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-      document.getElementById("nextBatchShuffleBtn").addEventListener("click", () => {
-        applyFilters(true);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+      quizArea.querySelectorAll(".option-btn").forEach(btn => btn.addEventListener("click", () => handleMcClick(Number(btn.dataset.idx), btn.dataset.key)));
+      quizArea.querySelectorAll(".submit-fill-btn").forEach(btn => btn.addEventListener("click", () => handleFillSubmit(Number(btn.dataset.idx))));
+      quizArea.querySelectorAll(".fill-input").forEach(inp => inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleFillSubmit(Number(inp.dataset.idx)); } }));
+      document.getElementById("nextBatchSameBtn").addEventListener("click", () => { applyFilters(false); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      document.getElementById("nextBatchShuffleBtn").addEventListener("click", () => { applyFilters(true); window.scrollTo({ top: 0, behavior: "smooth" }); });
     }
 
-    function handleMcClick(qid, selectedKey) {
-      if (batchAnswers.has(qid)) return;
-      const q = batchQuestions.find(item => item.id === qid);
-      if (!q) return;
+    function recordAnswerAndFeedback(idx, q, selected, isCorrect, displayAnswer) {
+      batchAnswers.set(idx, { selected, isCorrect });
+      if (dailyRecord.date !== getTodayKey()) dailyRecord = loadDailyRecord();
+      if (!dailyRecord.uniqueIds.includes(q.id)) { dailyRecord.uniqueIds.push(q.id); checkAndGrantBadges(); }
+      saveDailyRecord();
+      updateDailyUI();
 
-      const selectedUpper = String(selectedKey || "").trim().toUpperCase();
-      const correctKey = resolveMcCorrectKey(q);
-      const isCorrect = selectedUpper === correctKey;
-
-      batchAnswers.set(qid, { selected: selectedUpper, isCorrect });
-      recordAnsweredQuestion(q);
-
-      const card = document.getElementById(`card-${CSS.escape(qid)}`);
-      if (card) {
-        card.classList.add(isCorrect ? "is-correct" : "is-wrong");
-        card.querySelectorAll(".option-btn").forEach(btn => {
-          btn.disabled = true;
-          const k = btn.dataset.key.toUpperCase();
-          if (k === correctKey) btn.classList.add("correct");
-          else if (k === selectedUpper && !isCorrect) btn.classList.add("wrong");
-        });
-      }
-
-      const matchedOpt = q.options.find(o => o.key === correctKey);
-      const displayAnswer = matchedOpt ? `${matchedOpt.key}（${matchedOpt.text}）` : (q.answer || correctKey);
-      applyCardFeedback(q, isCorrect, displayAnswer);
-    }
-
-    function handleFillSubmit(qid) {
-      if (batchAnswers.has(qid)) return;
-      const q = batchQuestions.find(item => item.id === qid);
-      if (!q) return;
-
-      const card = document.getElementById(`card-${CSS.escape(qid)}`);
-      const input = card ? card.querySelector(".fill-input") : null;
-      const btn = card ? card.querySelector(".submit-fill-btn") : null;
-      if (!input) return;
-
-      const cleaned = input.value.trim();
-      if (!cleaned) return;
-
-      const target = String(q.fillAnswer || "").trim();
-      const isCorrect = cleaned.toLowerCase() === target.toLowerCase();
-
-      batchAnswers.set(qid, { selected: cleaned, isCorrect });
-      recordAnsweredQuestion(q);
-
-      input.disabled = true;
-      if (btn) btn.disabled = true;
-      if (card) card.classList.add(isCorrect ? "is-correct" : "is-wrong");
-
-      applyCardFeedback(q, isCorrect, target);
-    }
-
-    function applyCardFeedback(q, isCorrect, displayAnswer) {
-      const fb = document.getElementById(`fb-${CSS.escape(q.id)}`);
-      const title = document.getElementById(`fb-title-${CSS.escape(q.id)}`);
-      const ans = document.getElementById(`fb-ans-${CSS.escape(q.id)}`);
-      const exp = document.getElementById(`fb-exp-${CSS.escape(q.id)}`);
-
-      if (isCorrect) {
-        wrongIds.delete(q.id);
-        fb.className = "feedback show correct";
-        title.textContent = currentSubject === "錯題本" ? "✅ 答對了！已從錯題本移除" : "✅ 答對了！";
-      } else {
-        wrongIds.add(q.id);
-        fb.className = "feedback show wrong";
-        title.textContent = "❌ 答錯了，已自動收入錯題本";
-      }
+      if (isCorrect) wrongIds.delete(q.id);
+      else wrongIds.add(q.id);
       saveWrongIds();
 
-      ans.textContent = `正確答案：${displayAnswer}`;
-      exp.textContent = q.explanation ? `解析：${q.explanation}` : "（此題尚未填寫解析）";
+      const fb = document.getElementById(`fb-${idx}`);
+      fb.className = `feedback show ${isCorrect ? "correct" : "wrong"}`;
+      document.getElementById(`fb-title-${idx}`).textContent = isCorrect
+        ? (currentSubject === "錯題本" ? "✅ 答對了！已從錯題本移除" : "✅ 答對了！")
+        : "❌ 答錯了，已自動收入錯題本";
+      document.getElementById(`fb-ans-${idx}`).textContent = `正確答案：${displayAnswer || "（題庫未填寫）"}`;
+      document.getElementById(`fb-exp-${idx}`).textContent = q.explanation ? `解析：${q.explanation}` : "（此題尚未填寫解析）";
 
       updateStats();
-      const summary = document.getElementById("batchSummaryText");
-      if (summary) {
-        let correct = 0;
-        batchAnswers.forEach(v => { if (v.isCorrect) correct++; });
-        summary.textContent = `本組進度：${batchAnswers.size} / ${batchQuestions.length} 題已作答，答對 ${correct} 題`;
-      }
+      enqueueLogRecord({
+        mode: currentSubject === "錯題本" ? "wrong_review" : "answer",
+        questionId: q.id, subject: q.subject, grade: q.grade, unit: q.unit,
+        selected, isCorrect
+      });
+      flushPendingLogs();
+    }
+
+    function handleMcClick(idx, key) {
+      if (batchAnswers.has(idx)) return;
+      const q = batchQuestions[idx];
+      if (!q) return;
+      const selected = String(key).toUpperCase();
+      const correctKey = resolveMcCorrectKey(q);
+      const isCorrect = Boolean(correctKey) && selected === correctKey;
+      const card = document.getElementById(`card-${idx}`);
+      card.classList.add(isCorrect ? "is-correct" : "is-wrong");
+      card.querySelectorAll(".option-btn").forEach(btn => {
+        btn.disabled = true;
+        const k = btn.dataset.key.toUpperCase();
+        if (k === correctKey) btn.classList.add("correct");
+        else if (k === selected && !isCorrect) btn.classList.add("wrong");
+      });
+      const matched = q.options.find(o => o.key === correctKey);
+      const displayAnswer = matched ? `${matched.key}（${matched.text}）` : q.answer;
+      recordAnswerAndFeedback(idx, q, selected, isCorrect, displayAnswer);
+    }
+
+    function handleFillSubmit(idx) {
+      if (batchAnswers.has(idx)) return;
+      const q = batchQuestions[idx];
+      if (!q) return;
+      const card = document.getElementById(`card-${idx}`);
+      const input = card.querySelector(".fill-input");
+      const cleaned = input.value.trim();
+      if (!cleaned) return;
+      const target = String(q.fillAnswer || "").trim();
+      const isCorrect = Boolean(target) && cleaned.toLowerCase() === target.toLowerCase();
+      input.disabled = true;
+      card.querySelector(".submit-fill-btn").disabled = true;
+      card.classList.add(isCorrect ? "is-correct" : "is-wrong");
+      recordAnswerAndFeedback(idx, q, cleaned, isCorrect, target);
     }
 
     practiceWrongBtn.addEventListener("click", () => {
       currentSubject = "錯題本";
-      subjectTabsEl.querySelectorAll(".tab-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.subject === "錯題本");
-      });
+      renderSubjectTabs();
       populateGradeOptions(true);
       applyFilters(false);
-      window.scrollTo({ top: document.querySelector(".tabs").offsetTop - 20, behavior: "smooth" });
     });
-
     gradeSelect.addEventListener("change", () => { populateUnitOptions(true); applyFilters(false); });
     unitSelect.addEventListener("change", () => applyFilters(false));
     limitSelect.addEventListener("change", () => applyFilters(false));
@@ -1460,16 +924,16 @@
     document.getElementById("syncBtn").addEventListener("click", loadQuestions);
     document.getElementById("scrollTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     document.getElementById("clearWrongBtn").addEventListener("click", () => {
-      if (confirm("確定要清空所有錯題紀錄嗎？")) {
-        wrongIds.clear();
-        saveWrongIds();
-        if (currentSubject === "錯題本") applyFilters(false);
-      }
+      if (!confirm("確定要清空所有錯題紀錄嗎？")) return;
+      wrongIds.clear();
+      saveWrongIds();
+      if (currentSubject === "錯題本") applyFilters(false);
     });
 
     initAuth();
     updateDailyUI();
     updateWrongBadge();
+    updateLogSyncBadge();
     loadQuestions();
   </script>
 </body>

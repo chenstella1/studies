@@ -341,6 +341,13 @@
       gap: 8px;
     }
 
+    .status-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
     .badge {
       display: inline-block;
       background: var(--primary-light);
@@ -674,7 +681,7 @@
   <div class="login-overlay" id="loginOverlay">
     <div class="login-card">
       <h2>優華國中小刷題網</h2>
-      <p class="login-sub">請登入後開始練習（錯題與成就將自動保存）</p>
+      <p class="login-sub">請登入後開始練習（錯題、成就與紀錄將自動保存）</p>
       <form id="loginForm">
         <div class="login-field">
           <label for="loginEmail">帳號（Email）</label>
@@ -740,7 +747,10 @@
 
     <div class="status-bar">
       <span id="statusText">正在載入雲端題庫...</span>
-      <span class="badge" id="totalBadge">共 0 題</span>
+      <div class="status-right">
+        <span class="badge" id="logSyncBadge">紀錄：待命</span>
+        <span class="badge" id="totalBadge">共 0 題</span>
+      </div>
     </div>
 
     <div class="tabs" id="subjectTabs"></div>
@@ -809,6 +819,7 @@
     const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v4";
     const DAILY_RECORD_KEY = "youhua_daily_record_v4";
     const BADGE_POOL_KEY = "youhua_badge_pool_order_v4";
+    const PENDING_LOGS_KEY = "youhua_pending_logs_v1";
     const MILESTONE_STEP = 50;
 
     const CUTE_BADGES = [
@@ -856,11 +867,14 @@
     ];
 
     let currentUser = null;
+    let loginTimestamp = "";
     let allQuestions = [];
     let batchQuestions = [];
     let batchAnswers = new Map(); // q.id -> { selected, isCorrect }
     let currentSubject = "全部";
     let wrongIds = new Set(JSON.parse(localStorage.getItem(WRONG_STORAGE_KEY) || "[]"));
+    let pendingLogs = JSON.parse(localStorage.getItem(PENDING_LOGS_KEY) || "[]");
+    let isFlushingLogs = false;
 
     const loginOverlay = document.getElementById("loginOverlay");
     const loginForm = document.getElementById("loginForm");
@@ -872,6 +886,7 @@
 
     const studentLabel = document.getElementById("studentLabel");
     const statusText = document.getElementById("statusText");
+    const logSyncBadge = document.getElementById("logSyncBadge");
     const totalBadge = document.getElementById("totalBadge");
     const subjectTabsEl = document.getElementById("subjectTabs");
     const gradeSelect = document.getElementById("gradeSelect");
@@ -925,6 +940,25 @@
       localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(dailyRecord));
     }
 
+    function savePendingLogs() {
+      if (!Array.isArray(pendingLogs)) pendingLogs = [];
+      if (pendingLogs.length > 500) pendingLogs = pendingLogs.slice(-500);
+      localStorage.setItem(PENDING_LOGS_KEY, JSON.stringify(pendingLogs));
+      updateLogSyncBadge();
+    }
+
+    function updateLogSyncBadge(customText) {
+      if (customText) {
+        logSyncBadge.textContent = customText;
+        return;
+      }
+      if (pendingLogs.length > 0) {
+        logSyncBadge.textContent = `紀錄：待補傳 ${pendingLogs.length} 筆`;
+      } else {
+        logSyncBadge.textContent = "紀錄：已同步";
+      }
+    }
+
     function getNextBadgeFromPool() {
       const usedNames = new Set(dailyRecord.earnedBadges.map(b => b.name));
       let pool = JSON.parse(localStorage.getItem(BADGE_POOL_KEY) || "null");
@@ -976,6 +1010,7 @@
           currentUser = JSON.parse(saved);
           const displayName = currentUser.name || (currentUser.email ? currentUser.email.split("@")[0] : "同學");
           studentLabel.textContent = displayName;
+          loginTimestamp = currentUser.loginAt || new Date().toISOString();
           loginOverlay.style.display = "none";
           return;
         } catch (e) {}
@@ -998,20 +1033,137 @@
       }
 
       const name = email.split("@")[0];
-      currentUser = { name, email };
+      loginTimestamp = new Date().toISOString();
+      currentUser = { name, email, loginAt: loginTimestamp };
       localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
       studentLabel.textContent = name;
       loginError.textContent = "";
       loginOverlay.style.display = "none";
+
+      enqueueLogRecord({
+        mode: "login",
+        questionId: "",
+        subject: "",
+        grade: "",
+        unit: "",
+        selected: "",
+        isCorrect: "",
+        extra: { event: "login" }
+      });
+      flushPendingLogs();
     });
 
     logoutBtn.addEventListener("click", () => {
       if (confirm("確定要登出嗎？")) {
+        enqueueLogRecord({
+          mode: "logout",
+          questionId: "",
+          subject: "",
+          grade: "",
+          unit: "",
+          selected: "",
+          isCorrect: "",
+          extra: { event: "logout" }
+        });
+        flushPendingLogs(true);
         localStorage.removeItem(AUTH_KEY);
         currentUser = null;
         studentLabel.textContent = "尚未登入";
         loginPassword.value = "";
         loginOverlay.style.display = "flex";
+      }
+    });
+
+    function buildLogPayload(rec) {
+      const email = currentUser && currentUser.email ? currentUser.email : "";
+      const name = currentUser && currentUser.name ? currentUser.name : (email ? email.split("@")[0] : "");
+      return {
+        timestamp: new Date().toISOString(),
+        email,
+        name,
+        loginAt: loginTimestamp,
+        mode: rec.mode || "answer",
+        questionId: rec.questionId || "",
+        subject: rec.subject || "",
+        grade: rec.grade || "",
+        unit: rec.unit || "",
+        selected: rec.selected ?? "",
+        isCorrect: rec.isCorrect === "" ? "" : Boolean(rec.isCorrect),
+        wrongCount: wrongIds.size,
+        todayUniqueCount: dailyRecord.uniqueIds.length,
+        durationSeconds: dailyRecord.seconds,
+        practiceMinutes: Number((dailyRecord.seconds / 60).toFixed(2)),
+        extra: rec.extra || {}
+      };
+    }
+
+    function enqueueLogRecord(rec) {
+      pendingLogs.push(buildLogPayload(rec));
+      savePendingLogs();
+    }
+
+    async function flushPendingLogs(useBeacon = false) {
+      if (pendingLogs.length === 0) {
+        updateLogSyncBadge();
+        return;
+      }
+
+      if (useBeacon && navigator.sendBeacon) {
+        try {
+          const payload = JSON.stringify({
+            mode: "batch_logs",
+            email: currentUser && currentUser.email ? currentUser.email : "",
+            name: currentUser && currentUser.name ? currentUser.name : "",
+            records: pendingLogs
+          });
+          const blob = new Blob([payload], { type: "text/plain;charset=utf-8" });
+          if (navigator.sendBeacon(API_URL, blob)) {
+            pendingLogs = [];
+            savePendingLogs();
+            return;
+          }
+        } catch (_) {}
+      }
+
+      if (isFlushingLogs) return;
+      isFlushingLogs = true;
+      updateLogSyncBadge("紀錄：同步中...");
+
+      const batchToSend = pendingLogs.slice(0, 50);
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            mode: "batch_logs",
+            email: currentUser && currentUser.email ? currentUser.email : "",
+            name: currentUser && currentUser.name ? currentUser.name : "",
+            records: batchToSend
+          }),
+          redirect: "follow"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        let data = null;
+        try { data = JSON.parse(text); } catch (_) {}
+        if (data && data.ok === false) {
+          throw new Error(data.error || "寫入失敗");
+        }
+
+        pendingLogs = pendingLogs.slice(batchToSend.length);
+        savePendingLogs();
+        updateLogSyncBadge(pendingLogs.length > 0 ? `紀錄：待補傳 ${pendingLogs.length} 筆` : "紀錄：已同步");
+      } catch (err) {
+        console.warn("紀錄回寫失敗，已保留於待補傳佇列：", err);
+        updateLogSyncBadge(`紀錄：待補傳 ${pendingLogs.length} 筆`);
+      } finally {
+        isFlushingLogs = false;
+      }
+    }
+
+    window.addEventListener("beforeunload", () => {
+      if (pendingLogs.length > 0) {
+        flushPendingLogs(true);
       }
     });
 
@@ -1051,7 +1203,7 @@
       }
     }
 
-    function recordAnsweredQuestion(q) {
+    function recordAnsweredQuestion(q, selected, isCorrect) {
       const today = getTodayKey();
       if (dailyRecord.date !== today) dailyRecord = loadDailyRecord();
       if (!dailyRecord.uniqueIds.includes(q.id)) {
@@ -1060,6 +1212,18 @@
       }
       saveDailyRecord();
       updateDailyUI();
+
+      enqueueLogRecord({
+        mode: currentSubject === "錯題本" ? "wrong_review" : "answer",
+        questionId: q.id,
+        subject: q.subject,
+        grade: q.grade,
+        unit: q.unit,
+        selected,
+        isCorrect,
+        extra: { type: q.type, fromWrongBook: currentSubject === "錯題本" }
+      });
+      flushPendingLogs();
     }
 
     setInterval(() => {
@@ -1069,6 +1233,9 @@
         dailyRecord.seconds += 1;
         todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
         if (dailyRecord.seconds % 5 === 0) saveDailyRecord();
+        if (dailyRecord.seconds % 60 === 0 && pendingLogs.length > 0) {
+          flushPendingLogs();
+        }
       }
     }, 1000);
 
@@ -1169,6 +1336,7 @@
       renderSubjectTabs();
       populateGradeOptions(true);
       applyFilters(false);
+      flushPendingLogs();
     }
 
     function updateWrongBadge() {
@@ -1369,7 +1537,7 @@
       const isCorrect = selectedUpper === correctKey;
 
       batchAnswers.set(qid, { selected: selectedUpper, isCorrect });
-      recordAnsweredQuestion(q);
+      recordAnsweredQuestion(q, selectedUpper, isCorrect);
 
       const card = document.getElementById(`card-${CSS.escape(qid)}`);
       if (card) {
@@ -1404,7 +1572,7 @@
       const isCorrect = cleaned.toLowerCase() === target.toLowerCase();
 
       batchAnswers.set(qid, { selected: cleaned, isCorrect });
-      recordAnsweredQuestion(q);
+      recordAnsweredQuestion(q, cleaned, isCorrect);
 
       input.disabled = true;
       if (btn) btn.disabled = true;
@@ -1470,6 +1638,7 @@
     initAuth();
     updateDailyUI();
     updateWrongBadge();
+    updateLogSyncBadge();
     loadQuestions();
   </script>
 </body>

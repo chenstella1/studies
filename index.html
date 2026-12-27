@@ -57,53 +57,13 @@
       text-align: center;
     }
 
-    .login-card h2 {
-      margin: 0 0 6px;
-      color: var(--primary-dark);
-      font-size: 1.6rem;
-    }
-
-    .login-card .login-sub {
-      margin: 0 0 22px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .login-field {
-      text-align: left;
-      margin-bottom: 14px;
-    }
-
-    .login-field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .login-field input {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .login-error {
-      color: var(--danger);
-      font-size: 0.86rem;
-      min-height: 20px;
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .login-hint {
-      margin-top: 14px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .login-card h2 { margin: 0 0 6px; color: var(--primary-dark); font-size: 1.6rem; }
+    .login-card .login-sub { margin: 0 0 22px; font-size: 0.9rem; color: var(--muted); }
+    .login-field { text-align: left; margin-bottom: 14px; }
+    .login-field label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+    .login-field input { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 0.95rem; outline: none; }
+    .login-error { color: var(--danger); font-size: 0.86rem; min-height: 20px; margin-bottom: 10px; font-weight: 600; }
+    .login-hint { margin-top: 14px; font-size: 0.82rem; color: var(--muted); }
 
     header {
       background: linear-gradient(135deg, #6d28d9, #8b5cf6);
@@ -124,7 +84,6 @@
 
     .brand h1 { margin: 0; font-size: 1.55rem; }
     .brand p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
-
     .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .btn {
@@ -144,73 +103,115 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--border); }
 
-    main {
-      max-width: 980px;
-      width: 100%;
-      margin: 24px auto;
-      padding: 0 16px;
-      flex: 1;
-    }
+    main { max-width: 980px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; }
 
+    /* 每日打卡與月曆成就欄 */
     .daily-hero {
       background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ec4899 100%);
       color: #fff;
       border-radius: 22px;
-      padding: 22px 24px;
+      padding: 20px 22px;
       margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 18px;
     }
 
-    .daily-left { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 280px; }
+    .daily-left { flex: 1; min-width: 270px; }
+    .daily-info h2 { margin: 0; font-size: 1.3rem; }
+    .daily-cheer { margin: 6px 0 10px; font-size: 0.95rem; opacity: 0.95; }
 
-    .daily-circle {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
-      border: 3px solid rgba(255, 255, 255, 0.75);
+    .checkin-card {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .checkin-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .checkin-box.done {
+      background: #10b981;
+      border-color: #a7f3d0;
+      color: #fff;
+    }
+
+    .checkin-text strong { display: block; font-size: 0.98rem; }
+    .checkin-text span { font-size: 0.84rem; opacity: 0.92; }
+
+    .daily-meta { font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+    .milestone-bar-wrap { background: rgba(255, 255, 255, 0.22); border-radius: 999px; height: 10px; overflow: hidden; max-width: 380px; }
+    .milestone-bar-fill { height: 100%; width: 0%; background: #fef08a; transition: width 0.35s ease; }
+
+    /* 迷你月曆徽章牆 */
+    .calendar-box {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px;
+      padding: 12px 14px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .calendar-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-weekdays div {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      font-weight: 700;
+      padding-bottom: 2px;
+    }
+
+    .cal-cell {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      min-height: 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      font-size: 0.7rem;
+      position: relative;
+      padding: 2px;
     }
 
-    .daily-number { font-size: 2.3rem; font-weight: 800; line-height: 1; }
-    .daily-unit-label { font-size: 0.76rem; margin-top: 4px; font-weight: 600; }
-    .daily-info h2 { margin: 0; font-size: 1.3rem; }
-    .daily-cheer { margin: 6px 0 8px; font-size: 0.95rem; }
-    .daily-meta { font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 12px; }
-
-    .milestone-bar-wrap {
-      margin-top: 10px;
-      background: rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      max-width: 360px;
-    }
-
-    .milestone-bar-fill { height: 100%; width: 0%; background: #fef08a; transition: width 0.35s ease; }
-
-    .achievement-box {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 18px;
-      padding: 14px 16px;
-      min-width: 270px;
-      flex: 1;
-      max-width: 380px;
-    }
-
-    .achievement-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; }
-    .badge-shelf { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; align-items: center; }
-    .badge-item { background: rgba(255, 255, 255, 0.92); color: var(--primary-dark); border-radius: 12px; padding: 6px 10px; font-size: 0.84rem; font-weight: 700; }
-    .badge-empty { font-size: 0.82rem; color: rgba(255, 255, 255, 0.9); }
+    .cal-cell.empty { background: transparent; }
+    .cal-cell.today { border: 2px solid #fef08a; }
+    .cal-cell.checked { background: rgba(255, 255, 255, 0.92); color: var(--primary-dark); font-weight: 700; }
+    .cal-emoji { font-size: 1rem; line-height: 1.05; }
+    .cal-day { font-size: 0.65rem; opacity: 0.85; }
 
     .status-bar {
       background: var(--card);
@@ -228,16 +229,7 @@
     }
 
     .status-right { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .badge {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
+    .badge { display: inline-block; background: var(--primary-light); color: var(--primary-dark); padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     .tab-btn { background: #fff; color: var(--text); border: 1.5px solid var(--border); border-radius: 999px; padding: 9px 18px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
@@ -297,13 +289,17 @@
     .reward-text span { font-size: 0.85rem; color: var(--muted); }
 
     footer { text-align: center; padding: 18px 16px 26px; font-size: 0.85rem; color: var(--muted); }
+
+    @media (max-width: 640px) {
+      .calendar-box { max-width: 100%; }
+    }
   </style>
 </head>
 <body>
   <div class="login-overlay" id="loginOverlay">
     <div class="login-card">
       <h2>優華國中小刷題網</h2>
-      <p class="login-sub">請登入後開始練習（錯題、成就與紀錄將自動保存）</p>
+      <p class="login-sub">請登入後開始練習（錯題、打卡與紀錄將自動保存）</p>
       <form id="loginForm">
         <div class="login-field">
           <label for="loginEmail">帳號（Email）</label>
@@ -324,7 +320,7 @@
     <div class="header-inner">
       <div class="brand">
         <h1>優華國中小刷題網</h1>
-        <p>同頁一次展開多題｜錯題再練・50題解鎖徽章</p>
+        <p>每日 30 題打卡拿可愛徽章｜離開視窗自動記 1 筆練習紀錄</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-white" id="practiceWrongBtn">📝 錯題本再練習 (<span id="headerWrongCount">0</span>)</button>
@@ -338,17 +334,19 @@
   <main>
     <section class="daily-hero">
       <div class="daily-left">
-        <div class="daily-circle">
-          <div class="daily-number" id="todayUniqueCount">0</div>
-          <div class="daily-unit-label">今日不重複題</div>
-        </div>
         <div class="daily-info">
-          <h2>🏅 每日成就欄</h2>
-          <p class="daily-cheer" id="dailyCheer">今天不限科目刷滿 50 題（重複不算），解鎖可愛徽章！</p>
+          <h2>📅 每日打卡成就</h2>
+          <p class="daily-cheer" id="dailyCheer">今天刷滿 30 題（不重複），即可打勾打卡並獲得隨機可愛徽章！</p>
+          <div class="checkin-card">
+            <div class="checkin-box" id="checkinBox"></div>
+            <div class="checkin-text">
+              <strong id="checkinTitle">今日目標：刷題至少 30 題（0 / 30）</strong>
+              <span id="checkinSub">尚未完成打卡，加油繼續刷題！</span>
+            </div>
+          </div>
           <div class="daily-meta">
             <span>👤 <strong id="studentLabel">尚未登入</strong></span>
             <span>⏱️ 今日時數：<strong id="todayDurationText">0 分 0 秒</strong></span>
-            <span>🎯 距下一枚：<strong id="nextMilestoneText">50 題</strong></span>
           </div>
           <div class="milestone-bar-wrap">
             <div class="milestone-bar-fill" id="milestoneBarFill"></div>
@@ -356,14 +354,15 @@
         </div>
       </div>
 
-      <div class="achievement-box">
-        <div class="achievement-title">
-          <span>✨ 已解鎖徽章</span>
-          <span id="badgeCountText">0 枚</span>
+      <div class="calendar-box">
+        <div class="calendar-title">
+          <span id="calendarMonthLabel">成就月曆</span>
+          <span id="calendarCheckedCount">本月打卡 0 天</span>
         </div>
-        <div class="badge-shelf" id="badgeShelf">
-          <span class="badge-empty">尚未解鎖徽章，加油刷滿 50 題！</span>
+        <div class="cal-weekdays">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
         </div>
+        <div class="cal-grid" id="calendarGrid"></div>
       </div>
     </section>
 
@@ -419,8 +418,8 @@
   <div class="reward-toast" id="rewardToast">
     <div class="reward-emoji" id="rewardEmoji">🐶</div>
     <div class="reward-text">
-      <strong id="rewardTitle">解鎖新徽章！</strong>
-      <span id="rewardDesc">今日不重複滿 50 題</span>
+      <strong id="rewardTitle">打卡成功！</strong>
+      <span id="rewardDesc">今日已刷滿 30 題</span>
     </div>
   </div>
 
@@ -429,12 +428,13 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzGCwZaxGIzVddfr1OnAE-5KXOMLO92SOCIccvA6E1vtO5ouSFI7gzj_JPYNni5mD31/exec";
     const LOGIN_PASS = "4433221";
-    const AUTH_KEY = "youhua_auth_user_v5";
-    const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v5";
-    const DAILY_RECORD_KEY = "youhua_daily_record_v5";
-    const BADGE_POOL_KEY = "youhua_badge_pool_order_v5";
-    const PENDING_LOGS_KEY = "youhua_pending_logs_v5";
-    const MILESTONE_STEP = 50;
+    const AUTH_KEY = "youhua_auth_user_v6";
+    const WRONG_STORAGE_KEY = "youhua_junior_wrong_ids_v6";
+    const DAILY_RECORD_KEY = "youhua_daily_record_v6";
+    const CALENDAR_BADGES_KEY = "youhua_calendar_badges_v6";
+    const PENDING_LOGS_KEY = "youhua_pending_logs_v6";
+    const SESSION_KEY = "youhua_current_session_v6";
+    const DAILY_TARGET = 30;
 
     const CUTE_BADGES = [
       { emoji: "🐶", name: "元氣柯基" }, { emoji: "🐱", name: "喵喵學霸" },
@@ -446,12 +446,12 @@
     ];
 
     let currentUser = null;
-    let loginTimestamp = "";
     let allQuestions = [];
     let batchQuestions = [];
     let batchAnswers = new Map();
     let currentSubject = "全部";
     let wrongIds = new Set(JSON.parse(localStorage.getItem(WRONG_STORAGE_KEY) || "[]"));
+    let calendarBadges = JSON.parse(localStorage.getItem(CALENDAR_BADGES_KEY) || "{}");
     let pendingLogs = JSON.parse(localStorage.getItem(PENDING_LOGS_KEY) || "[]");
     let isFlushingLogs = false;
 
@@ -474,13 +474,15 @@
     const progressPill = document.getElementById("progressPill");
     const scorePill = document.getElementById("scorePill");
     const accuracyPill = document.getElementById("accuracyPill");
-    const todayUniqueCountEl = document.getElementById("todayUniqueCount");
+    const checkinBoxEl = document.getElementById("checkinBox");
+    const checkinTitleEl = document.getElementById("checkinTitle");
+    const checkinSubEl = document.getElementById("checkinSub");
     const todayDurationTextEl = document.getElementById("todayDurationText");
-    const nextMilestoneTextEl = document.getElementById("nextMilestoneText");
     const milestoneBarFillEl = document.getElementById("milestoneBarFill");
-    const badgeCountTextEl = document.getElementById("badgeCountText");
-    const badgeShelfEl = document.getElementById("badgeShelf");
     const dailyCheerEl = document.getElementById("dailyCheer");
+    const calendarMonthLabelEl = document.getElementById("calendarMonthLabel");
+    const calendarCheckedCountEl = document.getElementById("calendarCheckedCount");
+    const calendarGridEl = document.getElementById("calendarGrid");
     const rewardToast = document.getElementById("rewardToast");
 
     function getTodayKey() {
@@ -492,15 +494,41 @@
       const today = getTodayKey();
       const raw = JSON.parse(localStorage.getItem(DAILY_RECORD_KEY) || "null");
       if (raw && raw.date === today) {
-        return { date: today, uniqueIds: raw.uniqueIds || [], earnedBadges: raw.earnedBadges || [], seconds: Number(raw.seconds || 0) };
+        return { date: today, uniqueIds: Array.isArray(raw.uniqueIds) ? raw.uniqueIds : [], seconds: Number(raw.seconds || 0) };
       }
-      const fresh = { date: today, uniqueIds: [], earnedBadges: [], seconds: 0 };
+      const fresh = { date: today, uniqueIds: [], seconds: 0 };
       localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(fresh));
       return fresh;
     }
 
     let dailyRecord = loadDailyRecord();
     function saveDailyRecord() { localStorage.setItem(DAILY_RECORD_KEY, JSON.stringify(dailyRecord)); }
+
+    let currentSession = JSON.parse(localStorage.getItem(SESSION_KEY) || "null") || {
+      startedAt: new Date().toISOString(),
+      answeredCount: 0,
+      correctCount: 0,
+      subjects: [],
+      grades: [],
+      units: [],
+      lastQuestionId: "",
+      sent: false
+    };
+
+    function saveCurrentSession() { localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession)); }
+    function resetCurrentSession() {
+      currentSession = {
+        startedAt: new Date().toISOString(),
+        answeredCount: 0,
+        correctCount: 0,
+        subjects: [],
+        grades: [],
+        units: [],
+        lastQuestionId: "",
+        sent: false
+      };
+      saveCurrentSession();
+    }
 
     function savePendingLogs() {
       if (pendingLogs.length > 500) pendingLogs = pendingLogs.slice(-500);
@@ -510,7 +538,13 @@
 
     function updateLogSyncBadge(text) {
       if (text) { logSyncBadge.textContent = text; return; }
-      logSyncBadge.textContent = pendingLogs.length > 0 ? `紀錄：待補傳 ${pendingLogs.length} 筆` : "紀錄：已同步";
+      if (currentSession.answeredCount > 0 && !currentSession.sent) {
+        logSyncBadge.textContent = `紀錄：本次已做 ${currentSession.answeredCount} 題（離開自動送出）`;
+      } else if (pendingLogs.length > 0) {
+        logSyncBadge.textContent = `紀錄：待補傳 ${pendingLogs.length} 筆`;
+      } else {
+        logSyncBadge.textContent = "紀錄：已同步";
+      }
     }
 
     function shuffleArray(arr) {
@@ -532,7 +566,6 @@
         try {
           currentUser = JSON.parse(saved);
           studentLabel.textContent = currentUser.name || currentUser.email.split("@")[0];
-          loginTimestamp = currentUser.loginAt || new Date().toISOString();
           loginOverlay.style.display = "none";
           return;
         } catch (_) {}
@@ -547,20 +580,18 @@
       if (!email) { loginError.textContent = "請填寫 Email"; return; }
       if (pass !== LOGIN_PASS) { loginError.textContent = "密碼錯誤，請洽老師 @hni0422f"; return; }
       const name = email.split("@")[0];
-      loginTimestamp = new Date().toISOString();
-      currentUser = { name, email, loginAt: loginTimestamp };
+      currentUser = { name, email };
       localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
       studentLabel.textContent = name;
       loginError.textContent = "";
       loginOverlay.style.display = "none";
-      enqueueLogRecord({ mode: "login", extra: { event: "login" } });
-      flushPendingLogs();
+      resetCurrentSession();
+      updateLogSyncBadge();
     });
 
     logoutBtn.addEventListener("click", () => {
       if (!confirm("確定要登出嗎？")) return;
-      enqueueLogRecord({ mode: "logout", extra: { event: "logout" } });
-      flushPendingLogs(true);
+      flushSessionLog(true);
       localStorage.removeItem(AUTH_KEY);
       currentUser = null;
       studentLabel.textContent = "尚未登入";
@@ -568,38 +599,9 @@
       loginOverlay.style.display = "flex";
     });
 
-    function enqueueLogRecord(rec) {
-      const email = currentUser?.email || "";
-      const name = currentUser?.name || (email ? email.split("@")[0] : "");
-      pendingLogs.push({
-        timestamp: new Date().toISOString(),
-        email, name, loginAt: loginTimestamp,
-        mode: rec.mode || "answer",
-        questionId: rec.questionId || "",
-        subject: rec.subject || "",
-        grade: rec.grade || "",
-        unit: rec.unit || "",
-        selected: rec.selected ?? "",
-        isCorrect: rec.isCorrect === "" || rec.isCorrect === undefined ? "" : Boolean(rec.isCorrect),
-        wrongCount: wrongIds.size,
-        todayUniqueCount: dailyRecord.uniqueIds.length,
-        durationSeconds: dailyRecord.seconds,
-        extra: rec.extra || {}
-      });
-      savePendingLogs();
-    }
-
-    async function flushPendingLogs(useBeacon = false) {
-      if (!pendingLogs.length) { updateLogSyncBadge(); return; }
-      if (useBeacon && navigator.sendBeacon) {
-        try {
-          const blob = new Blob([JSON.stringify({ mode: "batch_logs", records: pendingLogs })], { type: "text/plain;charset=utf-8" });
-          if (navigator.sendBeacon(API_URL, blob)) { pendingLogs = []; savePendingLogs(); return; }
-        } catch (_) {}
-      }
-      if (isFlushingLogs) return;
+    async function flushPendingLogs() {
+      if (!pendingLogs.length || isFlushingLogs) { updateLogSyncBadge(); return; }
       isFlushingLogs = true;
-      updateLogSyncBadge("紀錄：同步中...");
       const batchToSend = pendingLogs.slice(0, 50);
       try {
         const res = await fetch(API_URL, {
@@ -620,7 +622,56 @@
       }
     }
 
-    window.addEventListener("beforeunload", () => { if (pendingLogs.length) flushPendingLogs(true); });
+    function flushSessionLog(useBeacon = true) {
+      if (!currentUser || currentSession.answeredCount <= 0 || currentSession.sent) return;
+      const email = currentUser.email || "";
+      const name = currentUser.name || (email ? email.split("@")[0] : "");
+      const rec = {
+        timestamp: new Date().toISOString(),
+        email,
+        name,
+        mode: "practice_session",
+        questionId: currentSession.lastQuestionId || "",
+        subject: currentSession.subjects.join("、"),
+        grade: currentSession.grades.join("、"),
+        unit: currentSession.units.join("、"),
+        selected: `共做 ${currentSession.answeredCount} 題（對 ${currentSession.correctCount} 題）`,
+        isCorrect: currentSession.correctCount === currentSession.answeredCount,
+        wrongCount: wrongIds.size,
+        todayUniqueCount: dailyRecord.uniqueIds.length,
+        durationSeconds: dailyRecord.seconds,
+        extra: {
+          startedAt: currentSession.startedAt,
+          answeredCount: currentSession.answeredCount,
+          correctCount: currentSession.correctCount
+        }
+      };
+
+      currentSession.sent = true;
+      saveCurrentSession();
+
+      const bodyStr = JSON.stringify({ mode: "practice_session", email, name, records: [rec] });
+      if (useBeacon && navigator.sendBeacon) {
+        try {
+          const blob = new Blob([bodyStr], { type: "text/plain;charset=utf-8" });
+          if (navigator.sendBeacon(API_URL, blob)) {
+            resetCurrentSession();
+            updateLogSyncBadge("紀錄：退出已送出");
+            return;
+          }
+        } catch (_) {}
+      }
+
+      pendingLogs.push(rec);
+      savePendingLogs();
+      flushPendingLogs();
+      resetCurrentSession();
+    }
+
+    window.addEventListener("pagehide", () => flushSessionLog(true));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flushSessionLog(true);
+    });
 
     function formatDuration(sec) {
       const s = Math.max(0, Math.floor(sec));
@@ -629,41 +680,70 @@
       return h > 0 ? `${h} 小時 ${m} 分 ${s % 60} 秒` : `${m} 分 ${s % 60} 秒`;
     }
 
-    function updateDailyUI() {
-      const count = dailyRecord.uniqueIds.length;
-      const rem = count % MILESTONE_STEP;
-      const needed = rem === 0 && count > 0 ? MILESTONE_STEP : MILESTONE_STEP - rem;
-      todayUniqueCountEl.textContent = count;
-      todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
-      nextMilestoneTextEl.textContent = `${needed} 題`;
-      milestoneBarFillEl.style.width = `${rem === 0 && count > 0 ? 100 : (rem / MILESTONE_STEP) * 100}%`;
-      badgeCountTextEl.textContent = `${dailyRecord.earnedBadges.length} 枚`;
-      badgeShelfEl.innerHTML = dailyRecord.earnedBadges.length
-        ? dailyRecord.earnedBadges.map(b => `<span class="badge-item">${b.emoji} ${escapeHtml(b.name)}</span>`).join("")
-        : `<span class="badge-empty">尚未解鎖徽章，加油刷滿 50 題！</span>`;
-      dailyCheerEl.textContent = dailyRecord.earnedBadges.length
-        ? `太強了！今天已解鎖 ${dailyRecord.earnedBadges.length} 枚徽章，再 ${needed} 題解鎖下一枚！`
-        : `今天不限科目刷滿 50 題（重複不算），再 ${needed} 題解鎖第一枚徽章！`;
-    }
-
-    function checkAndGrantBadges() {
-      const target = Math.floor(dailyRecord.uniqueIds.length / MILESTONE_STEP);
-      while (dailyRecord.earnedBadges.length < target) {
-        const used = new Set(dailyRecord.earnedBadges.map(b => b.name));
-        let pool = JSON.parse(localStorage.getItem(BADGE_POOL_KEY) || "null");
-        if (!Array.isArray(pool) || !pool.length) pool = shuffleArray(CUTE_BADGES);
-        const chosen = pool.find(b => !used.has(b.name)) || shuffleArray(CUTE_BADGES)[0];
-        localStorage.setItem(BADGE_POOL_KEY, JSON.stringify(pool.filter(b => b.name !== chosen.name)));
-        const milestone = (dailyRecord.earnedBadges.length + 1) * MILESTONE_STEP;
-        const rec = { emoji: chosen.emoji, name: chosen.name, milestone };
-        dailyRecord.earnedBadges.push(rec);
-        document.getElementById("rewardEmoji").textContent = rec.emoji;
-        document.getElementById("rewardTitle").textContent = `解鎖新徽章：${rec.name}！`;
-        document.getElementById("rewardDesc").textContent = `今日不重複累計達 ${milestone} 題`;
+    function maybeGrantTodayCheckinBadge() {
+      const today = getTodayKey();
+      if (dailyRecord.uniqueIds.length >= DAILY_TARGET && !calendarBadges[today]) {
+        const chosen = CUTE_BADGES[Math.floor(Math.random() * CUTE_BADGES.length)];
+        calendarBadges[today] = chosen;
+        localStorage.setItem(CALENDAR_BADGES_KEY, JSON.stringify(calendarBadges));
+        document.getElementById("rewardEmoji").textContent = chosen.emoji;
+        document.getElementById("rewardTitle").textContent = `打卡成功！獲得「${chosen.name}」`;
+        document.getElementById("rewardDesc").textContent = `今日已刷滿 ${DAILY_TARGET} 題，已蓋章到月曆`;
         rewardToast.classList.add("show");
         setTimeout(() => rewardToast.classList.remove("show"), 4200);
       }
-      saveDailyRecord();
+    }
+
+    function renderCalendar() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth();
+      const todayStr = getTodayKey();
+      calendarMonthLabelEl.textContent = `${y} 年 ${m + 1} 月成就月曆`;
+
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      let cellsHtml = "";
+      let checkedThisMonth = 0;
+
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const badge = calendarBadges[key];
+        const isToday = key === todayStr;
+        if (badge) checkedThisMonth++;
+        cellsHtml += `
+          <div class="cal-cell ${isToday ? "today" : ""} ${badge ? "checked" : ""}" title="${badge ? `${key} 獲得 ${badge.name}` : key}">
+            ${badge ? `<span class="cal-emoji">${badge.emoji}</span>` : `<span class="cal-day">${day}</span>`}
+          </div>`;
+      }
+
+      calendarGridEl.innerHTML = cellsHtml;
+      calendarCheckedCountEl.textContent = `本月打卡 ${checkedThisMonth} 天`;
+    }
+
+    function updateDailyUI() {
+      const count = dailyRecord.uniqueIds.length;
+      const done = count >= DAILY_TARGET || Boolean(calendarBadges[getTodayKey()]);
+      const pct = Math.min(100, Math.round((count / DAILY_TARGET) * 100));
+      const todayBadge = calendarBadges[getTodayKey()];
+
+      checkinBoxEl.textContent = done ? "✓" : "";
+      checkinBoxEl.classList.toggle("done", done);
+      checkinTitleEl.textContent = `今日目標：刷題至少 ${DAILY_TARGET} 題（${count} / ${DAILY_TARGET}）`;
+      checkinSubEl.textContent = done
+        ? `已完成今日打卡！獲得可愛徽章 ${todayBadge ? `${todayBadge.emoji} ${todayBadge.name}` : ""}`
+        : `再刷 ${Math.max(0, DAILY_TARGET - count)} 題即可打勾打卡並領取隨機可愛徽章！`;
+      dailyCheerEl.textContent = done
+        ? "太棒了！今天的成就徽章已經蓋在月曆上了！"
+        : `今天刷滿 ${DAILY_TARGET} 題（不重複），即可打勾打卡並獲得隨機可愛徽章！`;
+
+      todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
+      milestoneBarFillEl.style.width = `${pct}%`;
+      renderCalendar();
     }
 
     setInterval(() => {
@@ -672,7 +752,6 @@
         dailyRecord.seconds += 1;
         todayDurationTextEl.textContent = formatDuration(dailyRecord.seconds);
         if (dailyRecord.seconds % 5 === 0) saveDailyRecord();
-        if (dailyRecord.seconds % 60 === 0 && pendingLogs.length) flushPendingLogs();
       }
     }, 1000);
 
@@ -706,6 +785,17 @@
       updateWrongBadge();
     }
 
+    function enterWrongBook() {
+      currentSubject = "錯題本";
+      renderSubjectTabs();
+      populateGradeOptions(true);
+      gradeSelect.value = "全部";
+      unitSelect.value = "全部";
+      limitSelect.value = "ALL";
+      applyFilters(false);
+      window.scrollTo({ top: Math.max(0, document.getElementById("subjectTabs").offsetTop - 16), behavior: "smooth" });
+    }
+
     function renderSubjectTabs() {
       const counts = new Map();
       allQuestions.forEach(q => counts.set(q.subject, (counts.get(q.subject) || 0) + 1));
@@ -718,6 +808,10 @@
       ].join("");
       subjectTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
+          if (btn.dataset.subject === "錯題本") {
+            enterWrongBook();
+            return;
+          }
           currentSubject = btn.dataset.subject;
           renderSubjectTabs();
           populateGradeOptions(true);
@@ -849,7 +943,10 @@
     function recordAnswerAndFeedback(idx, q, selected, isCorrect, displayAnswer) {
       batchAnswers.set(idx, { selected, isCorrect });
       if (dailyRecord.date !== getTodayKey()) dailyRecord = loadDailyRecord();
-      if (!dailyRecord.uniqueIds.includes(q.id)) { dailyRecord.uniqueIds.push(q.id); checkAndGrantBadges(); }
+      if (!dailyRecord.uniqueIds.includes(q.id)) {
+        dailyRecord.uniqueIds.push(q.id);
+        maybeGrantTodayCheckinBadge();
+      }
       saveDailyRecord();
       updateDailyUI();
 
@@ -866,12 +963,17 @@
       document.getElementById(`fb-exp-${idx}`).textContent = q.explanation ? `解析：${q.explanation}` : "（此題尚未填寫解析）";
 
       updateStats();
-      enqueueLogRecord({
-        mode: currentSubject === "錯題本" ? "wrong_review" : "answer",
-        questionId: q.id, subject: q.subject, grade: q.grade, unit: q.unit,
-        selected, isCorrect
-      });
-      flushPendingLogs();
+
+      // 累積到本次工作階段，離開視窗時統一送出 1 筆紀錄
+      currentSession.answeredCount += 1;
+      if (isCorrect) currentSession.correctCount += 1;
+      if (q.subject && !currentSession.subjects.includes(q.subject)) currentSession.subjects.push(q.subject);
+      if (q.grade && !currentSession.grades.includes(q.grade)) currentSession.grades.push(q.grade);
+      if (q.unit && !currentSession.units.includes(q.unit)) currentSession.units.push(q.unit);
+      currentSession.lastQuestionId = q.id;
+      currentSession.sent = false;
+      saveCurrentSession();
+      updateLogSyncBadge();
     }
 
     function handleMcClick(idx, key) {
@@ -910,12 +1012,7 @@
       recordAnswerAndFeedback(idx, q, cleaned, isCorrect, target);
     }
 
-    practiceWrongBtn.addEventListener("click", () => {
-      currentSubject = "錯題本";
-      renderSubjectTabs();
-      populateGradeOptions(true);
-      applyFilters(false);
-    });
+    practiceWrongBtn.addEventListener("click", enterWrongBook);
     gradeSelect.addEventListener("change", () => { populateUnitOptions(true); applyFilters(false); });
     unitSelect.addEventListener("change", () => applyFilters(false));
     limitSelect.addEventListener("change", () => applyFilters(false));
